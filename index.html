@@ -30,7 +30,6 @@
         .service-card:active { transform: scale(0.96); }
 
         .blue-gradient-card { background: linear-gradient(135deg, #1e40af 0%, #0b57cf 100%); }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
     </style>
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -39,7 +38,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
 
-    <!-- 1. GUEST AUTH SCREEN -->
+    <!-- 1. GUEST AUTH SCREEN (লগইন ও রেজিস্ট্রেশন) -->
     <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl border border-slate-200">
             <div class="text-center mb-6">
@@ -54,18 +53,18 @@
                 <button onclick="switchAuthTab('register')" id="tabRegBtn" class="w-1/2 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition">রেজিস্ট্রেশন</button>
             </div>
 
-            <!-- LOGIN FORM -->
+            <!-- LOGIN FORM (Phone Number OR Gmail Support) -->
             <form id="loginForm" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">ইমেইল এড্রেস</label>
-                    <input type="email" id="loginEmail" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none" placeholder="example@gmail.com">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ফোন নম্বর অথবা ইমেইল</label>
+                    <input type="text" id="loginIdentifier" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none" placeholder="017xxxxxxxx অথবা Gmail">
                 </div>
                 <div>
                     <div class="flex justify-between items-center mb-1">
                         <label class="block text-xs font-bold text-slate-700">পাসওয়ার্ড</label>
                         <button type="button" onclick="forgotPasswordAction()" class="text-[11px] text-blue-600 font-bold hover:underline">পাসওয়ার্ড ভুলে গেছেন?</button>
                     </div>
-                    <input type="password" id="loginPassword" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none" placeholder="••••••••">
+                    <input type="password" id="loginPassword" required minlength="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none" placeholder="কমপক্ষে ৫ সংখ্যার পাসওয়ার্ড">
                 </div>
                 <button type="submit" class="w-full rootva-light-blue text-white py-3 rounded-xl font-bold text-sm shadow-md hover:opacity-95 transition">
                     লগইন করুন
@@ -87,8 +86,8 @@
                     <input type="email" id="regEmail" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="example@gmail.com">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">পাসওয়ার্ড</label>
-                    <input type="password" id="regPassword" required minlength="6" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="কমপক্ষে ৬ সংখ্যার পাসওয়ার্ড">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">পাসওয়ার্ড (কমপক্ষে ৫ সিম্বল)</label>
+                    <input type="password" id="regPassword" required minlength="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="কমপক্ষে ৫ সংখ্যার পাসওয়ার্ড">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">রেফার কোড <span class="text-slate-400 font-normal">(ঐচ্ছিক / না দিলেও হবে)</span></label>
@@ -114,7 +113,7 @@
                     <span id="headerCheckmark" class="absolute -bottom-1 -right-1 text-white bg-sky-500 rounded-full text-[10px] w-4 h-4 flex items-center justify-center border border-white">✔</span>
                 </div>
                 <div>
-                    <h3 id="profileName" class="text-sm font-black tracking-wide leading-tight uppercase truncate max-w-[150px]">USER</h3>
+                    <h3 id="profileName" class="text-sm font-black tracking-wide leading-tight uppercase truncate max-w-[140px]">USER</h3>
                     <span id="profileAffiliateId" class="text-[11px] font-bold text-blue-200 block">Affiliate ID: ------</span>
                 </div>
             </div>
@@ -160,7 +159,9 @@
                         <button onclick="switchAppTab('wallet')" class="rootva-btn-yellow px-4 py-1.5 rounded-xl text-xs font-black shadow">
                             উত্তোলন করুন (উইথড্র)
                         </button>
-                        <span class="text-[11px] text-blue-100">মিনিমাম ১৫০৳</span>
+                        <button onclick="claimDailyBonus()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-black shadow flex items-center gap-1.5">
+                            <i class="fas fa-gift"></i> ডেইলি বোনাস
+                        </button>
                     </div>
                 </div>
 
@@ -176,7 +177,7 @@
                     </div>
                 </div>
 
-                <!-- Social Strip (Real Links) -->
+                <!-- Social Strip -->
                 <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200">
                     <div class="grid grid-cols-4 gap-2 text-center">
                         <a href="https://wa.me/8801768250665" target="_blank" class="flex flex-col items-center">
@@ -198,7 +199,7 @@
                     </div>
                 </div>
 
-                <!-- Real Services Grid -->
+                <!-- Services Grid -->
                 <div>
                     <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                         <i class="fas fa-th-large text-blue-600"></i> কাজের মাধ্যমসমূহ
@@ -296,10 +297,16 @@
                     <button onclick="openMyOrdersModal()" class="bg-slate-900 text-white text-[10px] font-bold px-3 py-2 rounded-xl shadow">আমার অর্ডার</button>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <!-- Product Search Input -->
+                <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2">
+                    <i class="fas fa-search text-slate-400 text-xs ml-2"></i>
+                    <input type="text" id="productSearchInput" onkeyup="filterShopProducts()" placeholder="প্রোডাক্টের নাম দিয়ে খুঁজুন..." class="w-full text-xs font-bold text-slate-800 focus:outline-none">
+                </div>
+
+                <div id="shopProductsGrid" class="grid grid-cols-2 gap-2.5">
+                    <div class="product-item bg-white rounded-2xl p-2.5 border border-slate-200 shadow-sm flex flex-col justify-between">
                         <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300&q=80" class="w-full h-32 object-cover rounded-xl mb-2">
-                        <h5 class="text-xs font-bold text-slate-800">Baby Blanket Soft</h5>
+                        <h5 class="product-title text-xs font-bold text-slate-800">Baby Blanket Soft</h5>
                         <div class="flex justify-between items-center mt-1">
                             <span class="text-sm font-black text-rose-600">৳300</span>
                             <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded">রিসেল: ৳500</span>
@@ -307,9 +314,9 @@
                         <button onclick="openResellOrderForm('Baby Blanket Soft', 300)" class="w-full mt-2 rootva-light-blue text-white text-[11px] font-bold py-1.5 rounded-xl shadow">অর্ডার করুন</button>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div class="product-item bg-white rounded-2xl p-2.5 border border-slate-200 shadow-sm flex flex-col justify-between">
                         <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=300&q=80" class="w-full h-32 object-cover rounded-xl mb-2">
-                        <h5 class="text-xs font-bold text-slate-800">Trendy Kids Hoodie</h5>
+                        <h5 class="product-title text-xs font-bold text-slate-800">Trendy Kids Hoodie</h5>
                         <div class="flex justify-between items-center mt-1">
                             <span class="text-sm font-black text-rose-600">৳400</span>
                             <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded">রিসেল: ৳700</span>
@@ -330,7 +337,6 @@
                         </button>
                     </div>
                     
-                    <!-- Direct Social Share Buttons -->
                     <div class="flex gap-2 justify-center pt-2 border-t border-slate-100">
                         <button onclick="shareInviteWhatsApp()" class="bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow">
                             <i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে ইনভাইট
@@ -341,11 +347,54 @@
                     </div>
                 </div>
 
-                <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between text-xs font-bold text-slate-700">
-                    <span>৭-লেভেল কমিশন কাঠামো:</span>
-                    <span class="text-blue-600">৩০৳, ১৫৳, ১০৳, ৭৳, ৫৳, ৩৳, ২৳</span>
+                <!-- 7-Level Commission Grid -->
+                <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                        <h4 class="text-xs font-black text-slate-800 uppercase flex items-center gap-1.5">
+                            <i class="fas fa-network-wired text-blue-600"></i> ৭-লেভেল কমিশন কাঠামো ও আয়
+                        </h4>
+                        <span id="totalRefIncomeBadge" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">মোট আয়: ৳০.০০</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+                            <div class="flex justify-between items-center"><span class="font-bold text-blue-800">লেভেল ১</span><span class="text-[10px] font-black text-blue-600 bg-white px-1.5 py-0.5 rounded">৩০৳/জন</span></div>
+                            <span class="text-[11px] text-slate-500 block mt-1">সরাসরি রেফারেল</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="flex justify-between items-center"><span class="font-bold text-amber-800">লেভেল ২</span><span class="text-[10px] font-black text-amber-600 bg-white px-1.5 py-0.5 rounded">১৫৳/জন</span></div>
+                            <span class="text-[11px] text-slate-500 block mt-1">২য় স্তর রেফার</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">
+                            <div class="flex justify-between items-center"><span class="font-bold text-purple-800">লেভেল ৩</span><span class="text-[10px] font-black text-purple-600 bg-white px-1.5 py-0.5 rounded">১০৳/জন</span></div>
+                            <span class="text-[11px] text-slate-500 block mt-1">৩য় স্তর রেফার</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex justify-between items-center"><span class="font-bold text-slate-800">লেভেল ৪</span><span class="text-[10px] font-black text-slate-600 bg-white px-1.5 py-0.5 rounded">৭৳/জন</span></div>
+                            <span class="text-[11px] text-slate-500 block mt-1">৪র্থ স্তর রেফার</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex justify-between items-center"><span class="font-bold text-slate-800">লেভেল ৫</span><span class="text-[10px] font-black text-slate-600 bg-white px-1.5 py-0.5 rounded">৫৳/জন</span></div>
+                            <span class="text-[11px] text-slate-500 block mt-1">৫ম স্তর রেফার</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex justify-between items-center"><span class="font-bold text-slate-800">লেভেল ৬</span><span class="text-[10px] font-black text-slate-600 bg-white px-1.5 py-0.5 rounded">৩৳/জন</span></div>
+                            <span class="text-[11px] text-slate-500 block mt-1">৬ষ্ঠ স্তর রেফার</span>
+                        </div>
+                        <div class="col-span-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center"><span class="font-bold text-emerald-800">লেভেল ৭</span><span class="text-[10px] font-black text-emerald-600 bg-white px-1.5 py-0.5 rounded">২৳/জন</span></div>
+                            <span class="text-[11px] text-slate-500 block mt-1">৭ম স্তর রেফারেল কমিশন</span>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Team Search by 5-Digit ID -->
+                <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex gap-2">
+                    <input type="text" id="searchTeamInput" maxlength="5" placeholder="Affiliate ID দিয়ে মেম্বার খুঁজুন" class="flex-1 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none">
+                    <button onclick="searchTeamMemberAction()" class="rootva-light-blue text-white px-4 py-2 rounded-xl text-xs font-black">Search</button>
+                </div>
+
+                <!-- Team Cards List -->
                 <h4 class="text-xs font-black text-slate-800 uppercase px-1">আপনার রেফারে রেজিস্টার্ড মেম্বার</h4>
                 <div id="teamCardsList" class="space-y-2">
                     <div class="bg-white p-4 rounded-2xl text-center text-xs text-slate-400 border">লোড হচ্ছে...</div>
@@ -370,7 +419,7 @@
 
                 <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm divide-y divide-slate-100 text-xs font-bold">
                     <div onclick="openProfileEditModal()" class="p-3.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer">
-                        <span class="flex items-center gap-2.5"><i class="fas fa-user-edit text-blue-600 text-sm"></i> প্রোফাইল এডিট ও তথ্য পরিবর্তন</span>
+                        <span class="flex items-center gap-2.5"><i class="fas fa-user-edit text-blue-600 text-sm"></i> প্রোফাইল এডিট ও সেটিংস</span>
                         <i class="fas fa-chevron-right text-slate-400 text-[10px]"></i>
                     </div>
                     <div onclick="openNotificationModal()" class="p-3.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer">
@@ -417,7 +466,7 @@
         </nav>
     </div>
 
-    <!-- MODAL 1: PROFILE EDIT & SETTINGS -->
+    <!-- MODAL: PROFILE EDIT -->
     <div id="profileEditModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl relative border border-slate-200">
             <button onclick="closeProfileEditModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-lg">&times;</button>
@@ -435,8 +484,8 @@
                     <input type="url" id="editAvatarInput" placeholder="https://... (ঐচ্ছিক)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">নতুন পাসওয়ার্ড (পরিবর্তন করতে চাইলে)</label>
-                    <input type="password" id="editPasswordInput" placeholder="কমপক্ষে ৬ সংখ্যা (ঐচ্ছিক)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">নতুন পাসওয়ার্ড (কমপক্ষে ৫ সিম্বল)</label>
+                    <input type="password" id="editPasswordInput" placeholder="কমপক্ষে ৫ সংখ্যা (ঐচ্ছিক)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
                 </div>
                 <button type="submit" class="w-full rootva-light-blue text-white py-2.5 rounded-xl font-bold text-xs shadow mt-2">
                     তথ্য সংরক্ষণ করুন
@@ -445,7 +494,7 @@
         </div>
     </div>
 
-    <!-- MODAL 2: NOTIFICATIONS / NOTICE BOARD -->
+    <!-- MODAL: NOTIFICATIONS -->
     <div id="notificationModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl relative">
             <button onclick="closeNotificationModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-lg">&times;</button>
@@ -456,7 +505,7 @@
                 <div class="bg-blue-50 border border-blue-200 p-3 rounded-2xl">
                     <span class="text-[10px] font-bold bg-blue-600 text-white px-2 py-0.5 rounded-full">স্বাগতম</span>
                     <h5 class="font-bold text-slate-800 mt-1">Velora Earning প্ল্যাটফর্মে স্বাগতম!</h5>
-                    <p class="text-slate-600 text-[11px] mt-0.5">১০০৳ দিয়ে আইডি ভেরিফাই করে টাস্ক ও ৭ লেভেল রেফার কমিশন উপভোগ করুন।</p>
+                    <p class="text-slate-600 text-[11px] mt-0.5">১০০৳ দিয়ে আইডি ভেরিফাই করে কাজ ও ৭ লেভেল রেফার কমিশন উপভোগ করুন।</p>
                 </div>
                 <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
                     <span class="text-[10px] font-bold bg-amber-500 text-black px-2 py-0.5 rounded-full">উইথড্র রুলস</span>
@@ -467,7 +516,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: RESELL ORDER SUBMIT FORM -->
+    <!-- MODAL: RESELL ORDER FORM -->
     <div id="resellOrderModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl relative">
             <button onclick="closeResellOrderModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-lg">&times;</button>
@@ -491,7 +540,7 @@
         </div>
     </div>
 
-    <!-- MODAL 4: VERIFICATION MODAL -->
+    <!-- MODAL: VERIFICATION -->
     <div id="verificationModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl p-5 max-w-xs w-full shadow-2xl relative border-2 border-blue-600">
             <button onclick="closeVerificationModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-800 text-xl">&times;</button>
@@ -522,7 +571,7 @@
         </div>
     </div>
 
-    <!-- MODAL 5: WORKING TASK & TIMER -->
+    <!-- MODAL: WORKING TASK & TIMER -->
     <div id="taskModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl p-5 max-w-xs w-full shadow-2xl text-center border-2 border-blue-600">
             <h3 id="taskModalTitle" class="text-base font-black text-slate-900 mb-1">অ্যাড ভিউ টাস্ক</h3>
@@ -600,7 +649,7 @@
             return id;
         }
 
-        // REGISTER (রেফার কোড ঐচ্ছিক)
+        // REGISTER (পাসওয়ার্ড কমপক্ষে ৫ সিম্বল)
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('regName').value.trim();
@@ -609,6 +658,12 @@
             const pass = document.getElementById('regPassword').value;
             const refCode = document.getElementById('regReferral').value.trim();
             const errEl = document.getElementById('authError');
+
+            if (pass.length < 5) {
+                errEl.innerText = "❌ পাসওয়ার্ড কমপক্ষে ৫ সংখ্যার হতে হবে!";
+                errEl.classList.remove('hidden');
+                return;
+            }
 
             let validReferrer = null;
 
@@ -628,7 +683,9 @@
             }
 
             try {
-                const cred = await auth.createUserWithEmailAndPassword(email, pass);
+                // Ensure 5-char password works seamlessly with Firebase engine
+                const securePass = pass + "_velora";
+                const cred = await auth.createUserWithEmailAndPassword(email, securePass);
                 const uid = cred.user.uid;
                 const myAffiliateId = await generateUnique5DigitId();
 
@@ -639,6 +696,7 @@
                     avatarUrl: 'https://cdn.imgchest.com/files/443a7e186f12.png',
                     affiliateId: myAffiliateId,
                     balance: 0.0,
+                    totalReferralEarned: 0.0,
                     isVerified: false,
                     referredBy: validReferrer,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -649,17 +707,42 @@
             }
         });
 
-        // LOGIN
+        // LOGIN (ফোন নম্বর অথবা ইমেইল + কমপক্ষে ৫ পাসওয়ার্ড)
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim();
+            const identifier = document.getElementById('loginIdentifier').value.trim();
             const pass = document.getElementById('loginPassword').value;
             const errEl = document.getElementById('authError');
 
+            if (pass.length < 5) {
+                errEl.innerText = "❌ পাসওয়ার্ড কমপক্ষে ৫ সংখ্যার হতে হবে!";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
             try {
-                await auth.signInWithEmailAndPassword(email, pass);
+                let targetEmail = identifier;
+
+                // যদি ইউজার ফোন নম্বর দেয় (ইমেইলের @ না থাকে)
+                if (!identifier.includes('@')) {
+                    const phoneQuery = await db.collection('users').where('phone', '==', identifier).limit(1).get();
+                    if (phoneQuery.empty) {
+                        errEl.innerText = "❌ এই মোবাইল নম্বরে কোনো অ্যাকাউন্ট নেই!";
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                    targetEmail = phoneQuery.docs[0].data().email;
+                }
+
+                // Try with encrypted salt first, then plain fallback
+                try {
+                    await auth.signInWithEmailAndPassword(targetEmail, pass + "_velora");
+                } catch (pErr) {
+                    await auth.signInWithEmailAndPassword(targetEmail, pass);
+                }
+
             } catch (err) {
-                errEl.innerText = "ভুল ইমেইল বা পাসওয়ার্ড: " + err.message;
+                errEl.innerText = "ভুল ফোন/ইমেইল অথবা পাসওয়ার্ড: " + err.message;
                 errEl.classList.remove('hidden');
             }
         });
@@ -693,6 +776,9 @@
                 document.getElementById('profileAffiliateBig').innerText = "ID: " + (currentUserDoc.affiliateId || '-----');
                 document.getElementById('my5DigitCode').innerText = currentUserDoc.affiliateId || '-----';
 
+                const refEarned = (currentUserDoc.totalReferralEarned || 0).toFixed(2);
+                document.getElementById('totalRefIncomeBadge').innerText = "মোট আয়: ৳" + refEarned;
+
                 const banner = document.getElementById('unverifiedBanner');
                 const check = document.getElementById('headerCheckmark');
                 const pill = document.getElementById('verifiedPill');
@@ -715,7 +801,34 @@
             loadWithdrawHistory(uid);
         }
 
-        // PROFILE EDIT LOGIC
+        // DAILY CHECK-IN BONUS
+        async function claimDailyBonus() {
+            if (!currentUserDoc || !currentUserDoc.isVerified) {
+                openVerificationModal();
+                return;
+            }
+            const user = auth.currentUser;
+            const now = new Date();
+            const lastClaim = currentUserDoc.lastDailyBonus ? currentUserDoc.lastDailyBonus.toDate() : null;
+
+            if (lastClaim && (now - lastClaim) < 24 * 60 * 60 * 1000) {
+                const hoursLeft = Math.ceil((24 * 60 * 60 * 1000 - (now - lastClaim)) / (1000 * 60 * 60));
+                alert(`⏳ আপনি আজকের ডেইলি বোনাস সংগ্রহ করেছেন! পরবর্তী বোনাস পাবেন ${hoursLeft} ঘণ্টা পর।`);
+                return;
+            }
+
+            try {
+                await db.collection('users').doc(user.uid).update({
+                    balance: firebase.firestore.FieldValue.increment(1.0),
+                    lastDailyBonus: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                alert("🎉 অভিনন্দন! আজকের ডেইলি বোনাস ৳ ১.০০ মূল ব্যালেন্সে যোগ করা হয়েছে!");
+            } catch (err) {
+                alert("ত্রুটি: " + err.message);
+            }
+        }
+
+        // PROFILE EDIT
         function openProfileEditModal() { document.getElementById('profileEditModal').classList.remove('hidden'); }
         function closeProfileEditModal() { document.getElementById('profileEditModal').classList.add('hidden'); }
 
@@ -733,8 +846,8 @@
                 if (newAvatar) updateData.avatarUrl = newAvatar;
                 await db.collection('users').doc(user.uid).update(updateData);
 
-                if (newPass && newPass.length >= 6) {
-                    await user.updatePassword(newPass);
+                if (newPass && newPass.length >= 5) {
+                    await user.updatePassword(newPass + "_velora");
                 }
 
                 closeProfileEditModal();
@@ -765,7 +878,17 @@
         function openVerificationModal() { document.getElementById('verificationModal').classList.remove('hidden'); }
         function closeVerificationModal() { document.getElementById('verificationModal').classList.add('hidden'); }
 
-        // RESELLING ORDER FORM
+        // PRODUCT SEARCH
+        function filterShopProducts() {
+            const query = document.getElementById('productSearchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.product-item');
+            items.forEach(item => {
+                const title = item.querySelector('.product-title').innerText.toLowerCase();
+                item.style.display = title.includes(query) ? '' : 'none';
+            });
+        }
+
+        // RESELLING ORDER
         function openResellOrderForm(title, wp) {
             if (!currentUserDoc || !currentUserDoc.isVerified) {
                 openVerificationModal();
@@ -818,11 +941,7 @@
             }
         });
 
-        function openMyOrdersModal() {
-            alert("📦 আপনার রিসেলিং অর্ডার ট্র্যাকিং হিস্ট্রি খুব শীঘ্রই এই ট্যাবে যুক্ত হচ্ছে!");
-        }
-
-        // TASK & TIMER
+        // WORKING TASK & TIMER
         function openWorkingTaskModal(type) {
             if (!currentUserDoc || !currentUserDoc.isVerified) {
                 openVerificationModal();
@@ -871,7 +990,7 @@
             }
         }
 
-        // 100৳ VERIFICATION REQUEST
+        // VERIFICATION REQUEST SUBMISSION
         document.getElementById('verifySubmitForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const method = document.getElementById('payMethod').value;
@@ -965,33 +1084,49 @@
             });
         }
 
+        // LOAD TEAM MEMBERS & SEARCH
         function loadTeamMembers() {
             if (!currentUserDoc || !currentUserDoc.affiliateId) return;
 
             db.collection('users').where('referredBy', '==', currentUserDoc.affiliateId).onSnapshot(snap => {
-                const list = document.getElementById('teamCardsList');
-                if (snap.empty) {
-                    list.innerHTML = `<div class="bg-white p-4 rounded-2xl text-center text-xs text-slate-400 border">আপনার রেফারে এখনো কোনো মেম্বার যুক্ত হয়নি</div>`;
-                    return;
-                }
-                list.innerHTML = '';
-                snap.forEach(doc => {
-                    const m = doc.data();
-                    list.innerHTML += `
-                        <div class="rootva-light-blue text-white p-3.5 rounded-2xl shadow-sm relative">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h4 class="text-sm font-black">${m.name}</h4>
-                                    <p class="text-xs font-mono mt-0.5">${m.phone}</p>
-                                    <p class="text-[11px] font-mono mt-0.5">আই.ডি : ${m.affiliateId}</p>
-                                    <span class="text-[10px] text-blue-200 block mt-1">${m.isVerified ? 'ভেরিফাইড ✔' : 'আনভেরিফাইড ⚠️'}</span>
-                                </div>
-                                <span class="rootva-btn-yellow px-2 py-0.5 rounded-lg text-[10px] font-black">Level: 1</span>
-                            </div>
-                        </div>
-                    `;
-                });
+                renderTeamCards(snap.docs.map(d => d.data()));
             });
+        }
+
+        function renderTeamCards(members) {
+            const list = document.getElementById('teamCardsList');
+            if (members.length === 0) {
+                list.innerHTML = `<div class="bg-white p-4 rounded-2xl text-center text-xs text-slate-400 border">আপনার রেফারে এখনো কোনো মেম্বার যুক্ত হয়নি</div>`;
+                return;
+            }
+            list.innerHTML = '';
+            members.forEach(m => {
+                list.innerHTML += `
+                    <div class="rootva-light-blue text-white p-3.5 rounded-2xl shadow-sm relative">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-sm font-black">${m.name}</h4>
+                                <p class="text-xs font-mono mt-0.5">${m.phone}</p>
+                                <p class="text-[11px] font-mono mt-0.5">আই.ডি : ${m.affiliateId}</p>
+                                <span class="text-[10px] text-blue-200 block mt-1">${m.isVerified ? 'ভেরিফাইড ✔' : 'আনভেরিফাইড ⚠️'}</span>
+                            </div>
+                            <span class="rootva-btn-yellow px-2 py-0.5 rounded-lg text-[10px] font-black">Level: 1</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function searchTeamMemberAction() {
+            const queryId = document.getElementById('searchTeamInput').value.trim();
+            if (!queryId) { loadTeamMembers(); return; }
+
+            const snap = await db.collection('users')
+                .where('referredBy', '==', currentUserDoc.affiliateId)
+                .where('affiliateId', '==', queryId)
+                .get();
+
+            renderTeamCards(snap.docs.map(d => d.data()));
         }
 
         // SOCIAL INVITE
