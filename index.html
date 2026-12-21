@@ -3,75 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Velora Earning - Official Web Platform</title>
+    <title>Velora Earning - Official Platform</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
         
         body {
-            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-            background-color: #08090d;
-            color: #ffffff;
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
             -webkit-tap-highlight-color: transparent;
         }
 
-        .velora-card {
-            background-color: #12141c;
-            border: 1px solid #1f2230;
-        }
+        .rootva-blue { background-color: #0b57cf; }
+        .rootva-light-blue { background-color: #1877f2; }
+        .rootva-btn-yellow { background-color: #ffcc00; color: #000; font-weight: 800; }
+        .rootva-btn-yellow:hover { background-color: #e6b800; }
 
-        .crimson-btn {
-            background: linear-gradient(135deg, #e50914 0%, #990000 100%);
-            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.35);
+        .service-card {
+            background-color: #1877f2;
+            color: #ffffff;
+            transition: transform 0.15s ease;
         }
+        .service-card:active { transform: scale(0.96); }
 
-        .crimson-btn:hover {
-            opacity: 0.95;
-            transform: translateY(-1px);
-        }
-
-        /* Balance Card Gradient */
-        .wallet-grad {
-            background: linear-gradient(135deg, #1e0507 0%, #2a0b0e 50%, #151722 100%);
-            border: 1px solid rgba(229, 9, 20, 0.3);
-        }
+        .blue-gradient-card { background: linear-gradient(135deg, #1e40af 0%, #0b57cf 100%); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
     </style>
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
 
-    <!-- 1. GUEST AUTH SCREEN (লগইন ও রেজিস্ট্রেশন) -->
+    <!-- 1. GUEST AUTH SCREEN -->
     <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
-        <div class="velora-card rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
-            <!-- Brand Logo -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl border border-slate-200">
             <div class="text-center mb-6">
-                <img src="https://cdn.imgchest.com/files/443a7e186f12.png" alt="Velora Logo" class="w-16 h-16 mx-auto mb-2 object-contain drop-shadow-md">
-                <h1 class="text-2xl font-black tracking-wider text-white">VELORA <span class="text-red-600">EARNING</span></h1>
-                <p class="text-xs text-zinc-400 font-semibold uppercase tracking-widest mt-1">Earn • Grow • Succeed</p>
+                <img src="https://cdn.imgchest.com/files/443a7e186f12.png" alt="Velora Logo" class="w-16 h-16 mx-auto mb-2 object-contain">
+                <h1 class="text-2xl font-black text-[#0b57cf] tracking-wide">VELORA <span class="text-red-600">EARNING</span></h1>
+                <p class="text-xs text-slate-500 font-semibold tracking-wider uppercase mt-0.5">Earn • Grow • Succeed</p>
             </div>
 
             <!-- Tab Switch -->
-            <div class="flex bg-[#0a0b10] p-1 rounded-xl mb-6 border border-[#1f2230]">
-                <button onclick="switchAuthTab('login')" id="tabLoginBtn" class="w-1/2 py-2 text-xs font-bold rounded-lg crimson-btn text-white transition">লগইন</button>
-                <button onclick="switchAuthTab('register')" id="tabRegBtn" class="w-1/2 py-2 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition">রেজিস্ট্রেশন</button>
+            <div class="flex bg-slate-100 p-1 rounded-2xl mb-6">
+                <button onclick="switchAuthTab('login')" id="tabLoginBtn" class="w-1/2 py-2 text-xs font-bold rounded-xl rootva-light-blue text-white shadow transition">লগইন</button>
+                <button onclick="switchAuthTab('register')" id="tabRegBtn" class="w-1/2 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition">রেজিস্ট্রেশন</button>
             </div>
 
             <!-- LOGIN FORM -->
             <form id="loginForm" class="space-y-4">
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">ইমেইল এড্রেস</label>
-                    <input type="email" id="loginEmail" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:border-red-600 focus:outline-none" placeholder="আপনার ইমেইল দিন">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ইমেইল এড্রেস</label>
+                    <input type="email" id="loginEmail" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none" placeholder="example@gmail.com">
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">পাসওয়ার্ড</label>
-                    <input type="password" id="loginPassword" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:border-red-600 focus:outline-none" placeholder="••••••••">
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-xs font-bold text-slate-700">পাসওয়ার্ড</label>
+                        <button type="button" onclick="forgotPasswordAction()" class="text-[11px] text-blue-600 font-bold hover:underline">পাসওয়ার্ড ভুলে গেছেন?</button>
+                    </div>
+                    <input type="password" id="loginPassword" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none" placeholder="••••••••">
                 </div>
-                <button type="submit" class="w-full crimson-btn py-3 rounded-xl font-bold text-sm tracking-wide text-white">
+                <button type="submit" class="w-full rootva-light-blue text-white py-3 rounded-xl font-bold text-sm shadow-md hover:opacity-95 transition">
                     লগইন করুন
                 </button>
             </form>
@@ -79,292 +75,466 @@
             <!-- REGISTER FORM -->
             <form id="registerForm" class="space-y-3 hidden">
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">আপনার পূর্ণ নাম</label>
-                    <input type="text" id="regName" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none" placeholder="যেমন: Prince Shuvo">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">পূর্ণ নাম</label>
+                    <input type="text" id="regName" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="আপনার নাম">
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">মোবাইল নম্বর</label>
-                    <input type="tel" id="regPhone" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none" placeholder="017xxxxxxxx">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর</label>
+                    <input type="tel" id="regPhone" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="017xxxxxxxx">
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">ইমেইল (Gmail)</label>
-                    <input type="email" id="regEmail" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none" placeholder="example@gmail.com">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ইমেইল (Gmail)</label>
+                    <input type="email" id="regEmail" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="example@gmail.com">
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">পাসওয়ার্ড</label>
-                    <input type="password" id="regPassword" required minlength="6" class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none" placeholder="কমপক্ষে ৬ সংখ্যার পাসওয়ার্ড">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">পাসওয়ার্ড</label>
+                    <input type="password" id="regPassword" required minlength="6" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="কমপক্ষে ৬ সংখ্যার পাসওয়ার্ড">
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">রেফারেল কোড (যদি থাকে)</label>
-                    <input type="text" id="regReferral" class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none" placeholder="ঐচ্ছিক">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">রেফার কোড <span class="text-slate-400 font-normal">(ঐচ্ছিক / না দিলেও হবে)</span></label>
+                    <input type="text" id="regReferral" maxlength="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm font-mono font-bold text-slate-800 focus:border-blue-600 focus:outline-none" placeholder="থাকলে ৫ সংখ্যার কোড দিন">
                 </div>
-                <button type="submit" class="w-full crimson-btn py-3 rounded-xl font-bold text-sm tracking-wide text-white">
+                <button type="submit" class="w-full rootva-light-blue text-white py-3 rounded-xl font-bold text-sm shadow-md hover:opacity-95 transition">
                     অ্যাকাউন্ট তৈরি করুন
                 </button>
             </form>
 
-            <p id="authError" class="text-red-500 text-xs mt-4 text-center hidden"></p>
-
-            <div class="mt-6 pt-4 border-t border-zinc-800 text-center text-xs text-zinc-500">
-                <span>২৪/৭ হেল্পলাইন: </span>
-                <a href="https://t.me/LiveSupportBD" target="_blank" class="text-red-500 hover:underline">লাইভ সাপোর্ট</a>
-            </div>
+            <p id="authError" class="text-red-600 text-xs mt-3 text-center font-bold hidden"></p>
         </div>
     </div>
 
-    <!-- 2. MAIN USER PORTAL (লগইন করার পর যা আসবে) -->
-    <div id="userPortal" class="hidden flex-1 flex flex-col pb-20 max-w-lg mx-auto w-full">
+    <!-- 2. MAIN USER PORTAL -->
+    <div id="userPortal" class="hidden flex-1 flex flex-col pb-20 max-w-md mx-auto w-full bg-slate-100 min-h-screen">
         
         <!-- Top App Bar -->
-        <header class="p-4 flex items-center justify-between border-b border-[#1f2230] bg-[#0c0d14]/90 sticky top-0 z-30 backdrop-blur-md">
+        <header class="rootva-blue text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-30">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-red-600/20 border border-red-500/30 flex items-center justify-center font-black text-red-500 text-sm">
-                    <span id="userInitial">U</span>
+                <div class="relative cursor-pointer" onclick="openProfileEditModal()">
+                    <img id="headerUserAvatar" src="https://cdn.imgchest.com/files/443a7e186f12.png" class="w-10 h-10 rounded-full border-2 border-white bg-white p-0.5 object-cover">
+                    <span id="headerCheckmark" class="absolute -bottom-1 -right-1 text-white bg-sky-500 rounded-full text-[10px] w-4 h-4 flex items-center justify-center border border-white">✔</span>
                 </div>
                 <div>
-                    <h3 id="profileName" class="text-sm font-bold text-white flex items-center gap-1.5">User Name</h3>
-                    <div class="flex items-center gap-2">
-                        <span id="profileAffiliateId" class="text-[11px] text-zinc-400 font-mono">ID: ------</span>
-                        <span id="profileBadge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Unverified</span>
-                    </div>
+                    <h3 id="profileName" class="text-sm font-black tracking-wide leading-tight uppercase truncate max-w-[150px]">USER</h3>
+                    <span id="profileAffiliateId" class="text-[11px] font-bold text-blue-200 block">Affiliate ID: ------</span>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <a href="https://t.me/+qSZCRYjisTY0ZmQ1" target="_blank" class="w-8 h-8 rounded-full bg-sky-500/10 text-sky-400 flex items-center justify-center text-sm border border-sky-500/20">
-                    <i class="fab fa-telegram-plane"></i>
-                </a>
-                <button onclick="logoutUser()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-400 hover:text-red-500 flex items-center justify-center text-xs">
-                    <i class="fas fa-sign-out-alt"></i>
+            <div class="flex items-center gap-3">
+                <button onclick="openNotificationModal()" class="relative text-white hover:text-yellow-300">
+                    <i class="fas fa-bell text-lg"></i>
+                    <span id="notifDot" class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full animate-ping"></span>
+                </button>
+                <button onclick="openProfileEditModal()" title="প্রোফাইল সেটিংস" class="text-white hover:text-blue-200">
+                    <i class="fas fa-user-cog text-lg"></i>
                 </button>
             </div>
         </header>
 
-        <!-- Unverified Warning Banner -->
-        <div id="unverifiedBanner" class="m-4 p-3 rounded-2xl bg-red-950/60 border border-red-600/40 flex items-center justify-between">
-            <div class="text-xs">
-                <span class="font-bold text-white block">⚠️ অ্যাকাউন্ট ভেরিফাই করা নেই</span>
-                <span class="text-zinc-400 text-[11px]">কাজ শুরু করতে ১০০৳ দিয়ে ভেরিফাই করুন</span>
-            </div>
-            <button onclick="openVerificationModal()" class="crimson-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white whitespace-nowrap">
-                ভেরিফাই করুন
+        <!-- Unverified Banner -->
+        <div id="unverifiedBanner" class="bg-red-600 text-white px-4 py-2 flex items-center justify-between text-xs font-bold shadow">
+            <span>⚠️ অ্যাকাউন্ট আনভেরিফাইড (কাজ করতে ১০০৳ ভেরিফাই করুন)</span>
+            <button onclick="openVerificationModal()" class="rootva-btn-yellow px-2.5 py-1 rounded-lg text-[11px] font-black uppercase shadow">
+                ভেরিফাই
             </button>
         </div>
 
-        <!-- MAIN VIEWS -->
-        <main class="p-4 flex-1">
+        <!-- MAIN TABS CONTAINER -->
+        <main class="p-3 flex-1 space-y-4">
             
-            <!-- VIEW 1: HOME TAB -->
-            <section id="tab-home" class="space-y-5">
+            <!-- TAB 1: HOME TAB -->
+            <section id="tab-home" class="space-y-4">
                 
-                <!-- Wallet & Balance Card (Tap to view) -->
-                <div class="wallet-grad rounded-3xl p-5 shadow-xl relative overflow-hidden">
+                <!-- Single Real Balance Card -->
+                <div class="blue-gradient-card text-white p-5 rounded-3xl shadow-lg relative overflow-hidden">
                     <div class="flex justify-between items-start mb-2">
-                        <span class="text-xs text-zinc-300 font-medium uppercase tracking-wider">মূল ব্যালেন্স (Cash Wallet)</span>
-                        <span class="text-[10px] bg-red-600/40 text-red-200 border border-red-500/30 px-2 py-0.5 rounded-full font-bold">100% Real</span>
-                    </div>
-                    
-                    <div class="my-3 cursor-pointer select-none" onclick="toggleBalanceVisibility()">
-                        <span id="balanceText" class="text-3xl font-black text-white tracking-tight">৳ ••••••</span>
-                        <span class="text-[11px] text-zinc-400 block mt-1"><i class="fas fa-eye text-red-400 text-xs mr-1"></i> ব্যালেন্স দেখতে ট্যাপ করুন</span>
+                        <span class="text-xs text-blue-200 font-bold uppercase tracking-wider">মূল ব্যালেন্স (Cash Wallet)</span>
+                        <span id="verifiedPill" class="text-[10px] bg-white/20 text-white px-2 py-0.5 rounded-full font-bold">Unverified</span>
                     </div>
 
-                    <div class="pt-3 border-t border-red-900/30 flex justify-between items-center">
-                        <button onclick="checkAccessAndAction('withdraw')" class="crimson-btn px-5 py-2 rounded-xl text-xs font-bold text-white flex items-center gap-2">
-                            <i class="fas fa-wallet"></i> উত্তোলন (মিনিমাম ১৫০৳)
+                    <div class="my-2 cursor-pointer select-none" onclick="toggleBalanceVisibility()">
+                        <span id="homeBalanceText" class="text-3xl font-black tracking-tight">৳ ••••••</span>
+                        <span class="text-[11px] text-blue-200 block mt-1"><i class="fas fa-eye text-xs mr-1"></i> ব্যালেন্স দেখতে ট্যাপ করুন</span>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/20 flex justify-between items-center">
+                        <button onclick="switchAppTab('wallet')" class="rootva-btn-yellow px-4 py-1.5 rounded-xl text-xs font-black shadow">
+                            উত্তোলন করুন (উইথড্র)
                         </button>
-                        <span class="text-[11px] text-zinc-400">উত্তোলন সময়: ২৪/৭</span>
+                        <span class="text-[11px] text-blue-100">মিনিমাম ১৫০৳</span>
                     </div>
                 </div>
 
-                <!-- Services Grid (Rootva Inspiration with Velora Luxury) -->
-                <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3 flex items-center gap-1.5">
-                        <i class="fas fa-th-large text-red-500"></i> সেবা ও আয়ের মাধ্যম
-                    </h4>
-                    
-                    <div class="grid grid-cols-2 gap-3">
-                        <div onclick="checkAccessAndAction('task_youtube')" class="velora-card p-4 rounded-2xl cursor-pointer hover:border-red-600 transition">
-                            <div class="w-10 h-10 rounded-xl bg-red-600/10 border border-red-500/20 text-red-500 flex items-center justify-center text-lg mb-2">
-                                <i class="fab fa-youtube"></i>
-                            </div>
-                            <h5 class="text-sm font-bold text-white">ভিডিও আর্নিং</h5>
-                            <p class="text-[10px] text-zinc-400 mt-0.5">ইউটিউব সাবস্ক্রাইব ও ভিডিও টাস্ক</p>
-                        </div>
-
-                        <div onclick="checkAccessAndAction('task_ads')" class="velora-card p-4 rounded-2xl cursor-pointer hover:border-red-600 transition">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg mb-2">
-                                <i class="fas fa-stopwatch"></i>
-                            </div>
-                            <h5 class="text-sm font-bold text-white">অ্যাড ভিউ ইনকাম</h5>
-                            <p class="text-[10px] text-zinc-400 mt-0.5">টাইমার দেখে ইনস্ট্যান্ট টাকা</p>
-                        </div>
-
-                        <div onclick="checkAccessAndAction('reselling')" class="velora-card p-4 rounded-2xl cursor-pointer hover:border-red-600 transition">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-lg mb-2">
-                                <i class="fas fa-shopping-bag"></i>
-                            </div>
-                            <h5 class="text-sm font-bold text-white">রিসেলিং শপ</h5>
-                            <p class="text-[10px] text-zinc-400 mt-0.5">প্রোডাক্ট বিক্রি করে বড় কমিশন</p>
-                        </div>
-
-                        <div onclick="switchAppTab('team')" class="velora-card p-4 rounded-2xl cursor-pointer hover:border-red-600 transition">
-                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-lg mb-2">
-                                <i class="fas fa-sitemap"></i>
-                            </div>
-                            <h5 class="text-sm font-bold text-white">৭ লেভেল টিম</h5>
-                            <p class="text-[10px] text-zinc-400 mt-0.5">টানা ৭ম স্তর পর্যন্ত রেফারেল আয়</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Community Helpline Card -->
-                <div class="velora-card p-4 rounded-2xl flex items-center justify-between border-zinc-800">
-                    <div class="flex items-center gap-3">
-                        <i class="fab fa-whatsapp text-green-500 text-2xl"></i>
+                <!-- Offer Banner -->
+                <div class="rounded-3xl overflow-hidden shadow-sm border border-slate-200 relative bg-gradient-to-r from-blue-700 to-indigo-900 text-white p-4">
+                    <div class="flex justify-between items-start">
                         <div>
-                            <h5 class="text-xs font-bold text-white">অফিসিয়াল হোয়াটসঅ্যাপ সাপোর্ট</h5>
-                            <span class="text-[11px] text-zinc-400 font-mono">01768250665</span>
+                            <span class="bg-amber-400 text-black text-[9px] font-black px-2 py-0.5 rounded-full uppercase">অফিসিয়াল অফার</span>
+                            <h3 class="text-base font-black mt-1">VELORA REWARDS</h3>
+                            <p class="text-[11px] text-blue-100">টাস্ক করুন, টিম বানান ও নিয়মিত নিশ্চিত পেমেন্ট নিন।</p>
+                        </div>
+                        <i class="fas fa-award text-3xl text-amber-300"></i>
+                    </div>
+                </div>
+
+                <!-- Social Strip (Real Links) -->
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <a href="https://wa.me/8801768250665" target="_blank" class="flex flex-col items-center">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm"><i class="fab fa-whatsapp"></i></div>
+                            <span class="text-[10px] font-bold mt-1 text-slate-700">WhatsApp</span>
+                        </a>
+                        <a href="https://t.me/+qSZCRYjisTY0ZmQ1" target="_blank" class="flex flex-col items-center">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg shadow-sm"><i class="fab fa-telegram-plane"></i></div>
+                            <span class="text-[10px] font-bold mt-1 text-slate-700">Telegram</span>
+                        </a>
+                        <a href="https://t.me/LiveSupportBD" target="_blank" class="flex flex-col items-center">
+                            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fas fa-headset"></i></div>
+                            <span class="text-[10px] font-bold mt-1 text-slate-700">Support</span>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="flex flex-col items-center">
+                            <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fab fa-youtube"></i></div>
+                            <span class="text-[10px] font-bold mt-1 text-slate-700">YouTube</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Real Services Grid -->
+                <div>
+                    <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <i class="fas fa-th-large text-blue-600"></i> কাজের মাধ্যমসমূহ
+                    </h4>
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <div onclick="openWorkingTaskModal('youtube')" class="service-card p-3 rounded-2xl shadow-sm flex flex-col items-center cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-white text-red-600 flex items-center justify-center text-lg mb-1"><i class="fab fa-youtube"></i></div>
+                            <span class="text-xs font-bold leading-tight">YouTube কাজ</span>
+                        </div>
+                        <div onclick="openWorkingTaskModal('ads')" class="service-card p-3 rounded-2xl shadow-sm flex flex-col items-center cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-white text-cyan-500 flex items-center justify-center text-lg mb-1"><i class="fas fa-stopwatch"></i></div>
+                            <span class="text-xs font-bold leading-tight">অ্যাড টাইমার</span>
+                        </div>
+                        <div onclick="openWorkingTaskModal('facebook')" class="service-card p-3 rounded-2xl shadow-sm flex flex-col items-center cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-white text-blue-600 flex items-center justify-center text-lg mb-1"><i class="fab fa-facebook-f"></i></div>
+                            <span class="text-xs font-bold leading-tight">ফেসবুক টাস্ক</span>
+                        </div>
+                        <div onclick="switchAppTab('shop')" class="service-card p-3 rounded-2xl shadow-sm flex flex-col items-center cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-white text-amber-500 flex items-center justify-center text-lg mb-1"><i class="fas fa-store"></i></div>
+                            <span class="text-xs font-bold leading-tight">রিসেলিং শপ</span>
+                        </div>
+                        <div onclick="switchAppTab('team')" class="service-card p-3 rounded-2xl shadow-sm flex flex-col items-center cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-white text-purple-600 flex items-center justify-center text-lg mb-1"><i class="fas fa-sitemap"></i></div>
+                            <span class="text-xs font-bold leading-tight">৭ লেভেল টিম</span>
+                        </div>
+                        <div onclick="switchAppTab('wallet')" class="service-card p-3 rounded-2xl shadow-sm flex flex-col items-center cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-white text-emerald-600 flex items-center justify-center text-lg mb-1"><i class="fas fa-wallet"></i></div>
+                            <span class="text-xs font-bold leading-tight">উইথড্র ১৫0৳</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/8801768250665" target="_blank" class="px-3 py-1.5 rounded-xl bg-green-950 text-green-400 text-xs font-bold border border-green-800">
-                        মেসেজ দিন
-                    </a>
                 </div>
             </section>
 
-            <!-- VIEW 2: TASKS TAB -->
-            <section id="tab-tasks" class="space-y-4 hidden">
-                <div class="flex justify-between items-center mb-2">
-                    <h4 class="text-sm font-bold text-white">সকল কাজের তালিকা (Available Tasks)</h4>
-                    <span class="text-xs text-red-500 font-semibold" id="taskCountText">০ টি কাজ</span>
-                </div>
-                <div id="userTasksList" class="space-y-3">
-                    <div class="velora-card p-6 rounded-2xl text-center text-xs text-zinc-500">লোড হচ্ছে...</div>
-                </div>
-            </section>
-
-            <!-- VIEW 3: TEAM / 7-LEVEL REFERRAL TAB -->
-            <section id="tab-team" class="space-y-4 hidden">
-                <div class="velora-card p-5 rounded-3xl text-center">
-                    <i class="fas fa-crown text-yellow-400 text-3xl mb-2"></i>
-                    <h4 class="text-base font-bold text-white">আপনার রেফারেল নেটওয়ার্ক</h4>
-                    <p class="text-xs text-zinc-400 mb-4">আপনার রেফার কোড বন্ধুদের শেয়ার করে ৭ লেভেল পর্যন্ত কমিশন আয় করুন</p>
-                    
-                    <div class="bg-[#0a0b10] border border-zinc-800 p-3 rounded-2xl flex items-center justify-between">
-                        <span id="myReferralCode" class="font-mono font-bold text-sm text-yellow-400 select-all">------</span>
-                        <button onclick="copyReferralLink()" class="crimson-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white">
-                            কপি লিংক <i class="fas fa-copy ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 7 Tiers Table -->
-                <div class="velora-card p-4 rounded-2xl">
-                    <h5 class="text-xs font-bold text-zinc-300 mb-3 uppercase tracking-wider">রেফারেল কমিশন চার্ট</h5>
-                    <div class="space-y-2 text-xs">
-                        <div class="flex justify-between p-2 rounded-lg bg-[#0a0b10]"><span>লেভেল ১ (সরাসরি):</span><span class="font-bold text-red-500">৳ ৩০.০০</span></div>
-                        <div class="flex justify-between p-2 rounded-lg bg-[#0a0b10]"><span>লেভেল ২:</span><span class="font-bold text-yellow-500">৳ ১৫.০০</span></div>
-                        <div class="flex justify-between p-2 rounded-lg bg-[#0a0b10]"><span>লেভেল ৩:</span><span class="font-bold text-yellow-500">৳ ১০.০০</span></div>
-                        <div class="flex justify-between p-2 rounded-lg bg-[#0a0b10]"><span>লেভেল ৪:</span><span class="font-bold text-zinc-300">৳ ৭.০০</span></div>
-                        <div class="flex justify-between p-2 rounded-lg bg-[#0a0b10]"><span>লেভেল ৫:</span><span class="font-bold text-zinc-300">৳ ৫.০০</span></div>
-                        <div class="flex justify-between p-2 rounded-lg bg-[#0a0b10]"><span>লেভেল ৬:</span><span class="font-bold text-zinc-300">৳ ৩.০০</span></div>
-                        <div class="flex justify-between p-2 rounded-lg bg-[#0a0b10]"><span>লেভেল ৭:</span><span class="font-bold text-zinc-300">৳ ২.০০</span></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- VIEW 4: WALLET / WITHDRAW TAB -->
+            <!-- TAB 2: WALLET TAB -->
             <section id="tab-wallet" class="space-y-4 hidden">
-                <div class="velora-card p-5 rounded-3xl">
-                    <h4 class="text-sm font-bold text-white mb-1">উইথড্র রিকোয়েস্ট (টাকা উত্তোলন)</h4>
-                    <p class="text-xs text-zinc-400 mb-4">মিনিমাম ১৫০৳ ব্যালেন্স হলে সরাসরি বিকাশ বা নগদে উইথড্র করতে পারবেন।</p>
+                <div class="flex items-center gap-2 mb-1">
+                    <i class="fas fa-wallet text-blue-600 text-lg"></i>
+                    <h3 class="font-black text-slate-800 text-base">আপনার ওয়ালেট</h3>
+                </div>
+
+                <!-- Single Real Balance Card -->
+                <div class="blue-gradient-card text-white p-5 rounded-3xl shadow-md cursor-pointer select-none" onclick="toggleBalanceVisibility()">
+                    <span class="text-xs text-blue-200 font-bold block uppercase">উত্তোলনযোগ্য ক্যাশ ব্যালেন্স</span>
+                    <span id="walletRealBalance" class="text-3xl font-black mt-1 block">৳ ••••••</span>
+                    <span class="text-[11px] text-blue-200 mt-1 block"><i class="fas fa-eye text-xs"></i> ব্যালেন্স দেখতে ট্যাপ করুন</span>
+                </div>
+
+                <!-- Real Withdraw Form -->
+                <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider">টাকা উত্তোলন (মিনিমাম ১৫০৳)</h4>
+                    <p class="text-[11px] text-slate-500">বিকাশ বা নগদ পার্সোনাল নম্বরে পেমেন্ট রিসিভ করুন।</p>
                     
                     <form id="withdrawForm" class="space-y-3">
                         <div>
-                            <label class="block text-xs text-zinc-400 mb-1">পেমেন্ট মেথড</label>
-                            <select id="withdrawMethod" class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-xs text-white">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">মেথড</label>
+                            <select id="withdrawMethod" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                                 <option value="bKash">বিকাশ (Personal)</option>
                                 <option value="Nagad">নগদ (Personal)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs text-zinc-400 mb-1">আপনার রিসিভার নম্বর</label>
-                            <input type="tel" id="withdrawNumber" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-xs" placeholder="017xxxxxxxx">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">রিসিভার নম্বর</label>
+                            <input type="tel" id="withdrawNumber" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs" placeholder="017xxxxxxxx">
                         </div>
                         <div>
-                            <label class="block text-xs text-zinc-400 mb-1">উত্তোলনের পরিমাণ (৳)</label>
-                            <input type="number" id="withdrawAmount" min="150" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-4 py-2.5 text-xs" placeholder="মিনিমাম ১৫০">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">টাকার পরিমাণ (৳)</label>
+                            <input type="number" id="withdrawAmount" min="150" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" placeholder="মিনিমাম ১৫০">
                         </div>
-                        <button type="submit" class="w-full crimson-btn py-3 rounded-xl font-bold text-xs text-white">
-                            উইথড্র সাবমিট করুন
+                        <button type="submit" class="w-full rootva-light-blue text-white py-2.5 rounded-xl font-bold text-xs shadow">
+                            উইথড্র রিকোয়েস্ট পাঠান
                         </button>
                     </form>
+                </div>
+
+                <!-- Withdrawal History List -->
+                <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider mb-2 flex items-center justify-between">
+                        <span>লেনদেনের ইতিহাস (Withdraw History)</span>
+                        <i class="fas fa-history text-blue-600"></i>
+                    </h4>
+                    <div id="userWithdrawHistory" class="space-y-2 text-xs">
+                        <p class="text-center text-slate-400 py-3 text-[11px]">কোনো উত্তোলনের রেকর্ড নেই</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: E-COMMERCE / RESELLING TAB -->
+            <section id="tab-shop" class="space-y-3 hidden">
+                <div class="bg-gradient-to-r from-amber-400 to-yellow-500 p-4 rounded-2xl text-slate-900 shadow-sm flex justify-between items-center">
+                    <div>
+                        <span class="bg-rose-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase">রিসেলিং হাব</span>
+                        <h3 class="text-base font-black mt-1">পণ্য বিক্রি করে বড় লাভ নিন</h3>
+                        <p class="text-[11px] font-bold text-slate-800">কাস্টমারের জন্য অর্ডার দিন, ডেলিভারিতে আপনার লাভ নিশ্চিত!</p>
+                    </div>
+                    <button onclick="openMyOrdersModal()" class="bg-slate-900 text-white text-[10px] font-bold px-3 py-2 rounded-xl shadow">আমার অর্ডার</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300&q=80" class="w-full h-32 object-cover rounded-xl mb-2">
+                        <h5 class="text-xs font-bold text-slate-800">Baby Blanket Soft</h5>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-sm font-black text-rose-600">৳300</span>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded">রিসেল: ৳500</span>
+                        </div>
+                        <button onclick="openResellOrderForm('Baby Blanket Soft', 300)" class="w-full mt-2 rootva-light-blue text-white text-[11px] font-bold py-1.5 rounded-xl shadow">অর্ডার করুন</button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=300&q=80" class="w-full h-32 object-cover rounded-xl mb-2">
+                        <h5 class="text-xs font-bold text-slate-800">Trendy Kids Hoodie</h5>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-sm font-black text-rose-600">৳400</span>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded">রিসেল: ৳700</span>
+                        </div>
+                        <button onclick="openResellOrderForm('Trendy Kids Hoodie', 400)" class="w-full mt-2 rootva-light-blue text-white text-[11px] font-bold py-1.5 rounded-xl shadow">অর্ডার করুন</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: TEAM TAB -->
+            <section id="tab-team" class="space-y-3 hidden">
+                <div class="bg-white p-4 rounded-3xl border border-slate-200 text-center shadow-sm">
+                    <span class="text-xs text-slate-500 font-bold block mb-1">আপনার ৫ সংখ্যার রেফার কোড (Affiliate ID)</span>
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <span id="my5DigitCode" class="text-2xl font-black text-blue-600 font-mono">------</span>
+                        <button onclick="copyMyReferral()" class="text-xs bg-blue-100 text-blue-600 px-3 py-1.5 rounded-xl font-bold">
+                            <i class="far fa-copy"></i> কপি কোড
+                        </button>
+                    </div>
+                    
+                    <!-- Direct Social Share Buttons -->
+                    <div class="flex gap-2 justify-center pt-2 border-t border-slate-100">
+                        <button onclick="shareInviteWhatsApp()" class="bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow">
+                            <i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে ইনভাইট
+                        </button>
+                        <button onclick="copyInviteMessage()" class="bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow">
+                            <i class="fas fa-share-alt"></i> ইনভাইট লিংক কপি
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between text-xs font-bold text-slate-700">
+                    <span>৭-লেভেল কমিশন কাঠামো:</span>
+                    <span class="text-blue-600">৩০৳, ১৫৳, ১০৳, ৭৳, ৫৳, ৩৳, ২৳</span>
+                </div>
+
+                <h4 class="text-xs font-black text-slate-800 uppercase px-1">আপনার রেফারে রেজিস্টার্ড মেম্বার</h4>
+                <div id="teamCardsList" class="space-y-2">
+                    <div class="bg-white p-4 rounded-2xl text-center text-xs text-slate-400 border">লোড হচ্ছে...</div>
+                </div>
+            </section>
+
+            <!-- TAB 5: PROFILE TAB -->
+            <section id="tab-profile" class="space-y-3 hidden">
+                <div class="rootva-blue text-white p-5 rounded-3xl text-center shadow-md relative">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-white rounded-full p-0.5 relative cursor-pointer" onclick="openProfileEditModal()">
+                        <img id="profileUserAvatarBig" src="https://cdn.imgchest.com/files/443a7e186f12.png" class="w-full h-full object-cover rounded-full">
+                        <span class="absolute bottom-0 right-0 bg-amber-400 text-black text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-bold border border-white">✎</span>
+                    </div>
+                    <h3 id="profileNameBig" class="text-base font-black uppercase">USER</h3>
+                    <p class="text-xs text-blue-200 font-bold">অ্যাফিলিয়েট মেম্বার</p>
+                    
+                    <div class="bg-blue-800/80 rounded-2xl p-2.5 mt-3 flex items-center justify-between">
+                        <span id="profileAffiliateBig" class="font-mono font-black text-sm text-yellow-300">ID: -----</span>
+                        <button onclick="copyMyReferral()" class="text-xs bg-yellow-400 text-black px-2.5 py-1 rounded-lg font-bold">কপি</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm divide-y divide-slate-100 text-xs font-bold">
+                    <div onclick="openProfileEditModal()" class="p-3.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer">
+                        <span class="flex items-center gap-2.5"><i class="fas fa-user-edit text-blue-600 text-sm"></i> প্রোফাইল এডিট ও তথ্য পরিবর্তন</span>
+                        <i class="fas fa-chevron-right text-slate-400 text-[10px]"></i>
+                    </div>
+                    <div onclick="openNotificationModal()" class="p-3.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer">
+                        <span class="flex items-center gap-2.5"><i class="fas fa-bullhorn text-amber-500 text-sm"></i> নোটিশ বোর্ড ও আপডেট</span>
+                        <i class="fas fa-chevron-right text-slate-400 text-[10px]"></i>
+                    </div>
+                    <a href="https://t.me/LiveSupportBD" target="_blank" class="p-3.5 flex items-center justify-between hover:bg-slate-50">
+                        <span class="flex items-center gap-2.5"><i class="fas fa-headset text-blue-600 text-sm"></i> হেল্প সেন্টার (লাইভ সাপোর্ট)</span>
+                        <i class="fas fa-chevron-right text-slate-400 text-[10px]"></i>
+                    </a>
+                    <a href="https://t.me/+qSZCRYjisTY0ZmQ1" target="_blank" class="p-3.5 flex items-center justify-between hover:bg-slate-50">
+                        <span class="flex items-center gap-2.5"><i class="fab fa-telegram-plane text-sky-500 text-sm"></i> অফিসিয়াল টেলিগ্রাম চ্যানেল</span>
+                        <i class="fas fa-chevron-right text-slate-400 text-[10px]"></i>
+                    </a>
+                    <a href="https://wa.me/8801768250665" target="_blank" class="p-3.5 flex items-center justify-between hover:bg-slate-50">
+                        <span class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-500 text-sm"></i> হোয়াটসঅ্যাপ হেল্পলাইন</span>
+                        <i class="fas fa-chevron-right text-slate-400 text-[10px]"></i>
+                    </a>
+                    <div onclick="logoutUser()" class="p-3.5 flex items-center justify-between hover:bg-red-50 text-red-600 cursor-pointer">
+                        <span class="flex items-center gap-2.5"><i class="fas fa-sign-out-alt text-sm"></i> লগ আউট</span>
+                        <i class="fas fa-chevron-right text-red-400 text-[10px]"></i>
+                    </div>
                 </div>
             </section>
         </main>
 
-        <!-- Bottom Navigation Bar (Rootva Style) -->
-        <nav class="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#0a0b10]/95 backdrop-blur-md border-t border-[#1f2230] p-2 flex justify-around text-[10px] font-bold z-40">
-            <button onclick="switchAppTab('home')" id="navHome" class="flex flex-col items-center gap-1 text-red-500">
+        <!-- 5 Tabs Bottom Bar -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 py-2 px-3 flex justify-around text-[10px] font-bold text-slate-600 z-40 shadow-lg">
+            <button onclick="switchAppTab('home')" id="navHome" class="flex flex-col items-center gap-1 text-blue-600">
                 <i class="fas fa-home text-base"></i> হোম
             </button>
-            <button onclick="switchAppTab('tasks')" id="navTasks" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-white">
-                <i class="fas fa-tasks text-base"></i> টাস্ক
-            </button>
-            <button onclick="switchAppTab('team')" id="navTeam" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-white">
-                <i class="fas fa-users text-base"></i> টিম
-            </button>
-            <button onclick="switchAppTab('wallet')" id="navWallet" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-white">
+            <button onclick="switchAppTab('wallet')" id="navWallet" class="flex flex-col items-center gap-1 hover:text-blue-600">
                 <i class="fas fa-wallet text-base"></i> ওয়ালেট
+            </button>
+            <button onclick="switchAppTab('shop')" id="navShop" class="flex flex-col items-center gap-1 hover:text-blue-600">
+                <i class="fas fa-shopping-cart text-base"></i> ই-কমার্স
+            </button>
+            <button onclick="switchAppTab('team')" id="navTeam" class="flex flex-col items-center gap-1 hover:text-blue-600">
+                <i class="fas fa-users text-base"></i> আমার টিম
+            </button>
+            <button onclick="switchAppTab('profile')" id="navProfile" class="flex flex-col items-center gap-1 hover:text-blue-600">
+                <i class="fas fa-user-circle text-base"></i> প্রোফাইল
             </button>
         </nav>
     </div>
 
-    <!-- 3. VERIFICATION MODAL (১০০৳ পেমেন্ট গেটওয়ে) -->
-    <div id="verificationModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-        <div class="velora-card rounded-3xl p-6 max-w-sm w-full border border-red-600/40 shadow-2xl relative">
-            <button onclick="closeVerificationModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-lg">&times;</button>
-            
-            <div class="text-center mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-red-600/20 text-red-500 border border-red-500/30 flex items-center justify-center mx-auto mb-2 text-xl">
-                    <i class="fas fa-crown"></i>
-                </div>
-                <h3 class="text-base font-bold text-white">অ্যাকাউন্ট ভেরিফিকেশন (১০০৳)</h3>
-                <p class="text-xs text-zinc-400">কাজ ও উইথড্র আনলক করতে আইডি অ্যাক্টিভ করুন</p>
-            </div>
+    <!-- MODAL 1: PROFILE EDIT & SETTINGS -->
+    <div id="profileEditModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl relative border border-slate-200">
+            <button onclick="closeProfileEditModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-lg">&times;</button>
+            <h3 class="text-sm font-black text-slate-900 mb-3 flex items-center gap-2">
+                <i class="fas fa-user-edit text-blue-600"></i> প্রোফাইল এডিট ও সেটিংস
+            </h3>
 
-            <!-- Payment instructions -->
-            <div class="bg-[#0a0b10] p-3 rounded-2xl border border-zinc-800 text-xs mb-4">
-                <span class="text-zinc-400 block mb-1">অফিসিয়াল নম্বর (Send Money):</span>
-                <div class="flex justify-between items-center bg-zinc-900 px-3 py-2 rounded-xl">
-                    <span class="font-mono font-bold text-white text-sm" id="payNumberDisplay">01768250665</span>
-                    <button onclick="navigator.clipboard.writeText('01768250665'); alert('নম্বর কপি হয়েছে!');" class="text-xs text-red-400 hover:underline">কপি</button>
-                </div>
-                <span class="text-[10px] text-zinc-500 mt-1 block">বিকাশ বা নগদ পার্সোনাল থেকে ১০০৳ সেন্ড মানি করুন।</span>
-            </div>
-
-            <!-- Form -->
-            <form id="verifySubmitForm" class="space-y-3">
+            <form id="profileEditForm" class="space-y-3">
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">পেমেন্ট মেথড</label>
-                    <select id="payMethod" class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
-                        <option value="bKash">বিকাশ (bKash)</option>
-                        <option value="Nagad">নগদ (Nagad)</option>
-                    </select>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">পূর্ণ নাম পরিবর্তন</label>
+                    <input type="text" id="editNameInput" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
-                    <input type="tel" id="paySenderNumber" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-3 py-2 text-xs" placeholder="আপনার বিকাশ/নগদ নম্বর">
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">প্রোফাইল ছবির লিংক (Image URL)</label>
+                    <input type="url" id="editAvatarInput" placeholder="https://... (ঐচ্ছিক)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">Transaction ID (TrxID)</label>
-                    <input type="text" id="payTrxId" required class="w-full bg-[#0a0b10] border border-zinc-700 rounded-xl px-3 py-2 text-xs uppercase font-mono font-bold" placeholder="যেমন: BKL9X87...">
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">নতুন পাসওয়ার্ড (পরিবর্তন করতে চাইলে)</label>
+                    <input type="password" id="editPasswordInput" placeholder="কমপক্ষে ৬ সংখ্যা (ঐচ্ছিক)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
                 </div>
-                <button type="submit" class="w-full crimson-btn py-2.5 rounded-xl font-bold text-xs text-white">
-                    রিকোয়েস্ট পাঠান
+                <button type="submit" class="w-full rootva-light-blue text-white py-2.5 rounded-xl font-bold text-xs shadow mt-2">
+                    তথ্য সংরক্ষণ করুন
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: NOTIFICATIONS / NOTICE BOARD -->
+    <div id="notificationModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl relative">
+            <button onclick="closeNotificationModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-lg">&times;</button>
+            <h3 class="text-sm font-black text-slate-900 mb-3 flex items-center gap-2">
+                <i class="fas fa-bullhorn text-amber-500"></i> অফিসিয়াল নোটিশ বোর্ড
+            </h3>
+            <div class="space-y-2.5 text-xs">
+                <div class="bg-blue-50 border border-blue-200 p-3 rounded-2xl">
+                    <span class="text-[10px] font-bold bg-blue-600 text-white px-2 py-0.5 rounded-full">স্বাগতম</span>
+                    <h5 class="font-bold text-slate-800 mt-1">Velora Earning প্ল্যাটফর্মে স্বাগতম!</h5>
+                    <p class="text-slate-600 text-[11px] mt-0.5">১০০৳ দিয়ে আইডি ভেরিফাই করে টাস্ক ও ৭ লেভেল রেফার কমিশন উপভোগ করুন।</p>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+                    <span class="text-[10px] font-bold bg-amber-500 text-black px-2 py-0.5 rounded-full">উইথড্র রুলস</span>
+                    <h5 class="font-bold text-slate-800 mt-1">মিনিমাম ১৫০৳ উইথড্র চালু</h5>
+                    <p class="text-slate-600 text-[11px] mt-0.5">বিকাশ ও নগদে ২৪/৭ উইথড্র সাপোর্ট সক্রিয় রয়েছে।</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: RESELL ORDER SUBMIT FORM -->
+    <div id="resellOrderModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl relative">
+            <button onclick="closeResellOrderModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-lg">&times;</button>
+            <h3 class="text-sm font-black text-slate-900 mb-1 flex items-center gap-2">
+                <i class="fas fa-shopping-bag text-emerald-600"></i> কাস্টমার ডেলিভারি অর্ডার
+            </h3>
+            <p id="resellProductDetailsText" class="text-[11px] text-slate-500 mb-3 font-semibold"></p>
+
+            <form id="resellOrderForm" class="space-y-2 text-xs">
+                <input type="text" id="custName" required placeholder="কাস্টমারের পূর্ণ নাম" class="w-full bg-slate-50 border rounded-xl px-3 py-2">
+                <input type="tel" id="custPhone" required placeholder="কাস্টমারের মোবাইল নম্বর" class="w-full bg-slate-50 border rounded-xl px-3 py-2">
+                <textarea id="custAddress" required placeholder="সম্পূর্ণ ঠিকানা (জেলা, থানা, এলাকা)" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-xs h-16"></textarea>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700">আপনি কত টাকায় বিক্রি করেছেন? (৳)</label>
+                    <input type="number" id="custSellingPrice" required placeholder="আপনার বিক্রয় মূল্য (যেমন: ৬৫০)" class="w-full bg-slate-50 border rounded-xl px-3 py-2 font-bold text-rose-600">
+                </div>
+                <button type="submit" class="w-full rootva-light-blue text-white py-2.5 rounded-xl font-bold text-xs shadow mt-2">
+                    অর্ডার কনফার্ম করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: VERIFICATION MODAL -->
+    <div id="verificationModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-5 max-w-xs w-full shadow-2xl relative border-2 border-blue-600">
+            <button onclick="closeVerificationModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-800 text-xl">&times;</button>
+            
+            <div class="text-center mb-3">
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-1 text-xl"><i class="fas fa-crown"></i></div>
+                <h3 class="text-base font-black text-slate-900">অ্যাকাউন্ট ভেরিফিকেশন</h3>
+                <p class="text-xs text-slate-500 font-bold">১০০৳ দিয়ে ভেরিফাই করে কাজ শুরু করুন</p>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 p-2.5 rounded-xl text-xs mb-3">
+                <span class="text-slate-600 block text-[11px]">বিকাশ / নগদ (Personal Send Money):</span>
+                <div class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border mt-1">
+                    <span class="font-mono font-black text-blue-600 text-sm">01768250665</span>
+                    <button onclick="navigator.clipboard.writeText('01768250665'); alert('নম্বর কপি হয়েছে!');" class="text-xs font-bold text-amber-600">কপি</button>
+                </div>
+            </div>
+
+            <form id="verifySubmitForm" class="space-y-2.5">
+                <select id="payMethod" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+                    <option value="bKash">বিকাশ (bKash)</option>
+                    <option value="Nagad">নগদ (Nagad)</option>
+                </select>
+                <input type="tel" id="paySenderNumber" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs" placeholder="আপনার সেন্ডার নম্বর">
+                <input type="text" id="payTrxId" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase" placeholder="Transaction ID (TrxID)">
+                <button type="submit" class="w-full rootva-light-blue text-white py-2.5 rounded-xl font-bold text-xs shadow">রিকোয়েস্ট পাঠান</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: WORKING TASK & TIMER -->
+    <div id="taskModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-5 max-w-xs w-full shadow-2xl text-center border-2 border-blue-600">
+            <h3 id="taskModalTitle" class="text-base font-black text-slate-900 mb-1">অ্যাড ভিউ টাস্ক</h3>
+            <p class="text-xs text-slate-500 mb-3">কাউন্টডাউন শেষ হলে ব্যালেন্সে টাকা জমা হবে</p>
+            
+            <div class="w-20 h-20 rounded-full border-4 border-blue-600 flex items-center justify-center mx-auto my-3">
+                <span id="timerCount" class="text-2xl font-black text-blue-600 font-mono">10</span>
+            </div>
+
+            <button id="claimRewardBtn" onclick="claimRewardAction()" disabled class="w-full bg-slate-300 text-slate-500 py-2.5 rounded-xl text-xs font-bold transition">
+                অপেক্ষা করুন...
+            </button>
         </div>
     </div>
 
@@ -384,11 +554,12 @@
 
         let currentUserDoc = null;
         let isBalanceVisible = false;
+        let activeTaskTimer = null;
+        let currentResellItem = { title: '', wholesalePrice: 0 };
 
-        // AUTH STATE LISTENER
-        auth.onAuthStateChanged(async (user) => {
+        // AUTH LISTENER
+        auth.onAuthStateChanged(user => {
             if (user) {
-                // If it's master admin email, do not interfere, let them use portal or admin
                 document.getElementById('authScreen').classList.add('hidden');
                 document.getElementById('userPortal').classList.remove('hidden');
                 initUserDashboard(user.uid);
@@ -408,17 +579,28 @@
             if (type === 'login') {
                 loginF.classList.remove('hidden');
                 regF.classList.add('hidden');
-                lBtn.className = "w-1/2 py-2 text-xs font-bold rounded-lg crimson-btn text-white transition";
-                rBtn.className = "w-1/2 py-2 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition";
+                lBtn.className = "w-1/2 py-2 text-xs font-bold rounded-xl rootva-light-blue text-white shadow transition";
+                rBtn.className = "w-1/2 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition";
             } else {
                 loginF.classList.add('hidden');
                 regF.classList.remove('hidden');
-                rBtn.className = "w-1/2 py-2 text-xs font-bold rounded-lg crimson-btn text-white transition";
-                lBtn.className = "w-1/2 py-2 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition";
+                rBtn.className = "w-1/2 py-2 text-xs font-bold rounded-xl rootva-light-blue text-white shadow transition";
+                lBtn.className = "w-1/2 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition";
             }
         }
 
-        // REGISTRATION
+        async function generateUnique5DigitId() {
+            let id = '';
+            let isUnique = false;
+            while (!isUnique) {
+                id = Math.floor(10000 + Math.random() * 90000).toString();
+                const check = await db.collection('users').where('affiliateId', '==', id).get();
+                if (check.empty) isUnique = true;
+            }
+            return id;
+        }
+
+        // REGISTER (রেফার কোড ঐচ্ছিক)
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('regName').value.trim();
@@ -428,19 +610,37 @@
             const refCode = document.getElementById('regReferral').value.trim();
             const errEl = document.getElementById('authError');
 
+            let validReferrer = null;
+
+            if (refCode !== "") {
+                if (refCode.length !== 5) {
+                    errEl.innerText = "❌ রেফার কোড দিলে অবশ্যই ৫ সংখ্যার হতে হবে!";
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                const refQuery = await db.collection('users').where('affiliateId', '==', refCode).get();
+                if (refQuery.empty && refCode !== '93302') {
+                    errEl.innerText = "❌ এই রেফার কোডটি ডাটাবেজে পাওয়া যায়নি! খালি রেখে সাবমিট করুন।";
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                validReferrer = refCode;
+            }
+
             try {
                 const cred = await auth.createUserWithEmailAndPassword(email, pass);
                 const uid = cred.user.uid;
-                const affiliateId = Math.floor(100000 + Math.random() * 900000).toString();
+                const myAffiliateId = await generateUnique5DigitId();
 
                 await db.collection('users').doc(uid).set({
                     name,
                     phone,
                     email,
-                    affiliateId,
+                    avatarUrl: 'https://cdn.imgchest.com/files/443a7e186f12.png',
+                    affiliateId: myAffiliateId,
                     balance: 0.0,
                     isVerified: false,
-                    referredBy: refCode || null,
+                    referredBy: validReferrer,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
             } catch (err) {
@@ -464,39 +664,89 @@
             }
         });
 
-        function logoutUser() {
-            auth.signOut();
+        function forgotPasswordAction() {
+            const email = prompt("আপনার রেজিস্টার্ড জিমেইল দিন:");
+            if (!email) return;
+            auth.sendPasswordResetEmail(email)
+                .then(() => alert("✅ পাসওয়ার্ড রিসেট লিংক আপনার জিমেইলে পাঠানো হয়েছে!"))
+                .catch(err => alert("ত্রুটি: " + err.message));
         }
 
-        // USER DASHBOARD LOGIC
+        function logoutUser() { auth.signOut(); }
+
+        // DASHBOARD INITIALIZER
         function initUserDashboard(uid) {
             db.collection('users').doc(uid).onSnapshot(doc => {
                 if (!doc.exists) return;
                 currentUserDoc = doc.data();
 
-                document.getElementById('profileName').innerText = currentUserDoc.name || 'User';
-                document.getElementById('userInitial').innerText = (currentUserDoc.name || 'U').charAt(0).toUpperCase();
-                document.getElementById('profileAffiliateId').innerText = "ID: " + (currentUserDoc.affiliateId || '933302');
-                document.getElementById('myReferralCode').innerText = currentUserDoc.affiliateId || uid;
+                document.getElementById('profileName').innerText = currentUserDoc.name || 'USER';
+                document.getElementById('profileNameBig').innerText = currentUserDoc.name || 'USER';
+                document.getElementById('editNameInput').value = currentUserDoc.name || '';
+                
+                const avatar = currentUserDoc.avatarUrl || 'https://cdn.imgchest.com/files/443a7e186f12.png';
+                document.getElementById('headerUserAvatar').src = avatar;
+                document.getElementById('profileUserAvatarBig').src = avatar;
+                document.getElementById('editAvatarInput').value = currentUserDoc.avatarUrl || '';
 
-                // Verification status badge
-                const badge = document.getElementById('profileBadge');
+                document.getElementById('profileAffiliateId').innerText = "Affiliate ID: " + (currentUserDoc.affiliateId || '-----');
+                document.getElementById('profileAffiliateBig').innerText = "ID: " + (currentUserDoc.affiliateId || '-----');
+                document.getElementById('my5DigitCode').innerText = currentUserDoc.affiliateId || '-----';
+
                 const banner = document.getElementById('unverifiedBanner');
+                const check = document.getElementById('headerCheckmark');
+                const pill = document.getElementById('verifiedPill');
                 if (currentUserDoc.isVerified) {
-                    badge.innerHTML = "👑 Verified VIP";
-                    badge.className = "text-[9px] font-bold px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/30";
                     banner.classList.add('hidden');
+                    check.className = "absolute -bottom-1 -right-1 text-white bg-green-500 rounded-full text-[10px] w-4 h-4 flex items-center justify-center border border-white font-bold";
+                    pill.innerText = "Verified VIP";
+                    pill.className = "text-[10px] bg-green-500 text-white px-2 py-0.5 rounded-full font-bold";
                 } else {
-                    badge.innerHTML = "Unverified";
-                    badge.className = "text-[9px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400";
                     banner.classList.remove('hidden');
+                    check.className = "absolute -bottom-1 -right-1 text-white bg-slate-400 rounded-full text-[10px] w-4 h-4 flex items-center justify-center border border-white font-bold";
+                    pill.innerText = "Unverified";
+                    pill.className = "text-[10px] bg-white/20 text-white px-2 py-0.5 rounded-full font-bold";
                 }
 
                 updateBalanceDisplay();
             });
 
-            loadUserTasks();
+            loadTeamMembers();
+            loadWithdrawHistory(uid);
         }
+
+        // PROFILE EDIT LOGIC
+        function openProfileEditModal() { document.getElementById('profileEditModal').classList.remove('hidden'); }
+        function closeProfileEditModal() { document.getElementById('profileEditModal').classList.add('hidden'); }
+
+        document.getElementById('profileEditForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const newName = document.getElementById('editNameInput').value.trim();
+            const newAvatar = document.getElementById('editAvatarInput').value.trim();
+            const newPass = document.getElementById('editPasswordInput').value;
+
+            try {
+                const updateData = { name: newName };
+                if (newAvatar) updateData.avatarUrl = newAvatar;
+                await db.collection('users').doc(user.uid).update(updateData);
+
+                if (newPass && newPass.length >= 6) {
+                    await user.updatePassword(newPass);
+                }
+
+                closeProfileEditModal();
+                alert("✅ প্রোফাইল সফলভাবে আপডেট করা হয়েছে!");
+            } catch (err) {
+                alert("ত্রুটি: " + err.message);
+            }
+        });
+
+        // NOTIFICATIONS
+        function openNotificationModal() { document.getElementById('notificationModal').classList.remove('hidden'); }
+        function closeNotificationModal() { document.getElementById('notificationModal').classList.add('hidden'); }
 
         function toggleBalanceVisibility() {
             isBalanceVisible = !isBalanceVisible;
@@ -504,39 +754,124 @@
         }
 
         function updateBalanceDisplay() {
-            const el = document.getElementById('balanceText');
+            const hText = document.getElementById('homeBalanceText');
+            const wText = document.getElementById('walletRealBalance');
             if (!currentUserDoc) return;
-            if (isBalanceVisible) {
-                el.innerText = "৳ " + (currentUserDoc.balance || 0).toFixed(2);
-            } else {
-                el.innerText = "৳ ••••••";
-            }
+            const formatted = isBalanceVisible ? "৳ " + (currentUserDoc.balance || 0).toFixed(2) : "৳ ••••••";
+            hText.innerText = formatted;
+            wText.innerText = formatted;
         }
 
-        // VERIFICATION RESTRICTION GUARD
-        function checkAccessAndAction(actionType) {
+        function openVerificationModal() { document.getElementById('verificationModal').classList.remove('hidden'); }
+        function closeVerificationModal() { document.getElementById('verificationModal').classList.add('hidden'); }
+
+        // RESELLING ORDER FORM
+        function openResellOrderForm(title, wp) {
+            if (!currentUserDoc || !currentUserDoc.isVerified) {
+                openVerificationModal();
+                return;
+            }
+            currentResellItem = { title, wholesalePrice: wp };
+            document.getElementById('resellProductDetailsText').innerText = `পণ্য: ${title} | পাইকারি মূল্য: ৳${wp}`;
+            document.getElementById('resellOrderModal').classList.remove('hidden');
+        }
+        function closeResellOrderModal() { document.getElementById('resellOrderModal').classList.add('hidden'); }
+
+        document.getElementById('resellOrderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const cName = document.getElementById('custName').value.trim();
+            const cPhone = document.getElementById('custPhone').value.trim();
+            const cAddress = document.getElementById('custAddress').value.trim();
+            const sPrice = parseFloat(document.getElementById('custSellingPrice').value);
+
+            if (sPrice <= currentResellItem.wholesalePrice) {
+                alert("❌ আপনার বিক্রয়মূল্য পাইকারি মূল্যের (৳" + currentResellItem.wholesalePrice + ") চেয়ে বেশি হতে হবে!");
+                return;
+            }
+
+            const profit = sPrice - currentResellItem.wholesalePrice;
+
+            try {
+                await db.collection('reselling_orders').add({
+                    userId: user.uid,
+                    resellerName: currentUserDoc.name,
+                    resellerPhone: currentUserDoc.phone,
+                    productTitle: currentResellItem.title,
+                    wholesalePrice: currentResellItem.wholesalePrice,
+                    sellingPrice: sPrice,
+                    profit: profit,
+                    customerName: cName,
+                    customerPhone: cPhone,
+                    deliveryAddress: cAddress,
+                    status: 'pending',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                closeResellOrderModal();
+                document.getElementById('resellOrderForm').reset();
+                alert(`🎉 অর্ডার সফলভাবে প্লেস হয়েছে!\nডেলিভারি সম্পন্ন হলে আপনার ওয়ালেটে ৳${profit} লাভ যুক্ত হবে।`);
+            } catch (err) {
+                alert("ত্রুটি: " + err.message);
+            }
+        });
+
+        function openMyOrdersModal() {
+            alert("📦 আপনার রিসেলিং অর্ডার ট্র্যাকিং হিস্ট্রি খুব শীঘ্রই এই ট্যাবে যুক্ত হচ্ছে!");
+        }
+
+        // TASK & TIMER
+        function openWorkingTaskModal(type) {
             if (!currentUserDoc || !currentUserDoc.isVerified) {
                 openVerificationModal();
                 return;
             }
 
-            if (actionType === 'withdraw') {
-                switchAppTab('wallet');
-            } else if (actionType.startsWith('task_')) {
-                switchAppTab('tasks');
-            } else if (actionType === 'reselling') {
-                alert("🛍️ রিসেলিং শপ খুব শীঘ্রই সক্রিয় হবে!");
+            const modal = document.getElementById('taskModal');
+            const title = document.getElementById('taskModalTitle');
+            const timerEl = document.getElementById('timerCount');
+            const btn = document.getElementById('claimRewardBtn');
+
+            title.innerText = type === 'youtube' ? 'YouTube ভিডিও টাস্ক' : 'টাইমার অ্যাড ভিউ';
+            modal.classList.remove('hidden');
+            btn.disabled = true;
+            btn.className = "w-full bg-slate-300 text-slate-500 py-2.5 rounded-xl text-xs font-bold transition";
+            btn.innerText = "অপেক্ষা করুন...";
+
+            let count = 10;
+            timerEl.innerText = count;
+
+            if (activeTaskTimer) clearInterval(activeTaskTimer);
+            activeTaskTimer = setInterval(() => {
+                count--;
+                timerEl.innerText = count;
+                if (count <= 0) {
+                    clearInterval(activeTaskTimer);
+                    btn.disabled = false;
+                    btn.className = "w-full rootva-light-blue text-white py-2.5 rounded-xl text-xs font-bold shadow animate-bounce";
+                    btn.innerText = "৳ 2.00 ব্যালেন্সে জমা করুন!";
+                }
+            }, 1000);
+        }
+
+        async function claimRewardAction() {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            try {
+                await db.collection('users').doc(user.uid).update({
+                    balance: firebase.firestore.FieldValue.increment(2.0)
+                });
+                document.getElementById('taskModal').classList.add('hidden');
+                alert("🎉 অভিনন্দন! ৳ ২.০০ আপনার মূল ব্যালেন্সে সরাসরি যোগ করা হয়েছে!");
+            } catch (err) {
+                alert("ত্রুটি: " + err.message);
             }
         }
 
-        function openVerificationModal() {
-            document.getElementById('verificationModal').classList.remove('hidden');
-        }
-        function closeVerificationModal() {
-            document.getElementById('verificationModal').classList.add('hidden');
-        }
-
-        // SUBMIT 100৳ VERIFICATION REQUEST
+        // 100৳ VERIFICATION REQUEST
         document.getElementById('verifySubmitForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const method = document.getElementById('payMethod').value;
@@ -561,50 +896,13 @@
                 });
 
                 closeVerificationModal();
-                alert("✅ আপনার ১০০৳ ভেরিফিকেশন রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে! এডমিন যাচাই করে আপনার আইডি ভেরিফাই করে দেবে।");
+                alert("✅ ভেরিফিকেশন রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে! এডমিন প্যানেল থেকে অ্যাপ্রুভ করলে সব কাজ আনলক হবে।");
             } catch (err) {
                 alert("সমস্যা: " + err.message);
             }
         });
 
-        // LOAD DYNAMIC TASKS CREATED BY ADMIN
-        function loadUserTasks() {
-            db.collection('tasks').where('status', '==', 'active').onSnapshot(snap => {
-                const container = document.getElementById('userTasksList');
-                document.getElementById('taskCountText').innerText = snap.size + " টি কাজ";
-
-                if (snap.empty) {
-                    container.innerHTML = `<div class="velora-card p-6 rounded-2xl text-center text-xs text-zinc-500">বর্তমানে কোনো কাজ সক্রিয় নেই</div>`;
-                    return;
-                }
-                container.innerHTML = '';
-                snap.forEach(doc => {
-                    const t = doc.data();
-                    container.innerHTML += `
-                        <div class="velora-card p-4 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <span class="text-[9px] uppercase font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-600/30">${t.category}</span>
-                                <h5 class="font-bold text-xs text-white mt-1.5">${t.title}</h5>
-                                <span class="font-black text-red-500 text-xs">রিওয়ার্ড: ৳${t.reward}</span>
-                            </div>
-                            <button onclick="handleTaskOpen('${t.url}')" class="crimson-btn px-4 py-2 rounded-xl text-xs font-bold text-white">
-                                সম্পন্ন করুন
-                            </button>
-                        </div>
-                    `;
-                });
-            });
-        }
-
-        function handleTaskOpen(url) {
-            if (!currentUserDoc || !currentUserDoc.isVerified) {
-                openVerificationModal();
-                return;
-            }
-            window.open(url, '_blank');
-        }
-
-        // WITHDRAWAL SUBMIT
+        // WITHDRAWAL
         document.getElementById('withdrawForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!currentUserDoc || !currentUserDoc.isVerified) {
@@ -617,21 +915,19 @@
             const amount = parseFloat(document.getElementById('withdrawAmount').value);
             const user = auth.currentUser;
 
-            if (currentUserDoc.balance < amount) {
-                alert("❌ আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই!");
+            if ((currentUserDoc.balance || 0) < amount) {
+                alert("❌ পর্যাপ্ত ব্যালেন্স নেই! আপনার ব্যালেন্স মাত্র ৳ " + (currentUserDoc.balance || 0));
                 return;
             }
 
             try {
-                // Deduct balance
                 await db.collection('users').doc(user.uid).update({
                     balance: firebase.firestore.FieldValue.increment(-amount)
                 });
 
-                // Create request
                 await db.collection('withdrawals').add({
                     userId: user.uid,
-                    userName: currentUserDoc.name || '',
+                    userName: currentUserDoc.name,
                     method,
                     receiverNumber,
                     amount,
@@ -640,42 +936,98 @@
                 });
 
                 document.getElementById('withdrawForm').reset();
-                alert("✅ উইথড্র রিকোয়েস্ট সফলভাবে গৃহীত হয়েছে!");
+                alert(`✅ ৳${amount} উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!`);
             } catch (err) {
                 alert("সমস্যা: " + err.message);
             }
         });
 
+        function loadWithdrawHistory(uid) {
+            db.collection('withdrawals').where('userId', '==', uid).limit(5).onSnapshot(snap => {
+                const list = document.getElementById('userWithdrawHistory');
+                if (snap.empty) {
+                    list.innerHTML = `<p class="text-center text-slate-400 py-3 text-[11px]">কোনো উত্তোলনের রেকর্ড নেই</p>`;
+                    return;
+                }
+                list.innerHTML = '';
+                snap.forEach(doc => {
+                    const w = doc.data();
+                    list.innerHTML += `
+                        <div class="flex justify-between items-center p-2 rounded-xl bg-slate-50 border">
+                            <div>
+                                <span class="font-bold text-slate-800">${w.method} (${w.receiverNumber})</span>
+                                <span class="text-[10px] text-slate-400 block">${w.status === 'paid' ? 'পরিশোধিত ✔' : 'পেন্ডিং ⏳'}</span>
+                            </div>
+                            <span class="font-bold ${w.status === 'paid' ? 'text-green-600' : 'text-amber-500'}">৳${w.amount}</span>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        function loadTeamMembers() {
+            if (!currentUserDoc || !currentUserDoc.affiliateId) return;
+
+            db.collection('users').where('referredBy', '==', currentUserDoc.affiliateId).onSnapshot(snap => {
+                const list = document.getElementById('teamCardsList');
+                if (snap.empty) {
+                    list.innerHTML = `<div class="bg-white p-4 rounded-2xl text-center text-xs text-slate-400 border">আপনার রেফারে এখনো কোনো মেম্বার যুক্ত হয়নি</div>`;
+                    return;
+                }
+                list.innerHTML = '';
+                snap.forEach(doc => {
+                    const m = doc.data();
+                    list.innerHTML += `
+                        <div class="rootva-light-blue text-white p-3.5 rounded-2xl shadow-sm relative">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-sm font-black">${m.name}</h4>
+                                    <p class="text-xs font-mono mt-0.5">${m.phone}</p>
+                                    <p class="text-[11px] font-mono mt-0.5">আই.ডি : ${m.affiliateId}</p>
+                                    <span class="text-[10px] text-blue-200 block mt-1">${m.isVerified ? 'ভেরিফাইড ✔' : 'আনভেরিফাইড ⚠️'}</span>
+                                </div>
+                                <span class="rootva-btn-yellow px-2 py-0.5 rounded-lg text-[10px] font-black">Level: 1</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        // SOCIAL INVITE
+        function shareInviteWhatsApp() {
+            const code = document.getElementById('my5DigitCode').innerText;
+            const text = `🔥 Velora Earning প্ল্যাটফর্মে এখনই জয়েন করে প্রতিদিন টাস্ক ও রিসেলিং করে আয় করুন!\nরেজিস্ট্রেশন করতে আমার রেফার কোড ব্যবহার করুন: ${code}\nলিংক: ${window.location.href}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function copyInviteMessage() {
+            const code = document.getElementById('my5DigitCode').innerText;
+            const text = `🔥 Velora Earning প্ল্যাটফর্মে এখনই জয়েন করে ঘরে বসেই আয় শুরু করুন!\nরেজিস্ট্রেশন লিংক: ${window.location.href}\nরেফার কোড: ${code}`;
+            navigator.clipboard.writeText(text);
+            alert("ইনভাইট মেসেজ কপি করা হয়েছে:\n\n" + text);
+        }
+
         // TAB SWITCHER
         function switchAppTab(tab) {
             document.getElementById('tab-home').classList.add('hidden');
-            document.getElementById('tab-tasks').classList.add('hidden');
-            document.getElementById('tab-team').classList.add('hidden');
             document.getElementById('tab-wallet').classList.add('hidden');
+            document.getElementById('tab-shop').classList.add('hidden');
+            document.getElementById('tab-team').classList.add('hidden');
+            document.getElementById('tab-profile').classList.add('hidden');
 
-            document.querySelectorAll('nav button').forEach(b => b.className = "flex flex-col items-center gap-1 text-zinc-400 hover:text-white");
+            document.querySelectorAll('nav button').forEach(b => b.className = "flex flex-col items-center gap-1 hover:text-blue-600");
             
             document.getElementById('tab-' + tab).classList.remove('hidden');
             const activeBtn = document.getElementById('nav' + tab.charAt(0).toUpperCase() + tab.slice(1));
-            if (activeBtn) activeBtn.className = "flex flex-col items-center gap-1 text-red-500 font-bold";
+            if (activeBtn) activeBtn.className = "flex flex-col items-center gap-1 text-blue-600 font-bold";
         }
 
-        function copyReferralLink() {
-            const code = document.getElementById('myReferralCode').innerText;
-            const link = window.location.origin + window.location.pathname + "?ref=" + code;
-            navigator.clipboard.writeText(link);
-            alert("আপনার রেফারেল লিংক কপি করা হয়েছে:\n" + link);
+        function copyMyReferral() {
+            const code = document.getElementById('my5DigitCode').innerText;
+            navigator.clipboard.writeText(code);
+            alert("আপনার ৫ সংখ্যার রেফার কোড কপি হয়েছে: " + code);
         }
-
-        // Auto-fill referral code from URL parameter
-        window.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const ref = urlParams.get('ref');
-            if (ref) {
-                switchAuthTab('register');
-                document.getElementById('regReferral').value = ref;
-            }
-        });
     </script>
 </body>
 </html>
