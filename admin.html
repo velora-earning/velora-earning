@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velora Earning - Master Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #08080a; color: #ffffff; }
+        .card-bg { background-color: #111217; }
+        .card-sub { background-color: #181920; }
+        .crimson-grad { background: linear-gradient(135deg, #e50914 0%, #8b0000 100%); }
+        .glow-red { box-shadow: 0 0 20px rgba(229, 9, 20, 0.35); }
+    </style>
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="min-h-screen">
+
+    <audio id="notifSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="card-bg border border-zinc-800 rounded-3xl p-8 max-w-md w-full shadow-2xl text-center">
+            <img src="https://cdn.imgchest.com/files/443a7e186f12.png" alt="Velora Logo" class="w-20 mx-auto mb-4 drop-shadow-lg">
+            <h1 class="text-2xl font-black tracking-wider text-white">VELORA <span class="text-red-600">COMMAND</span></h1>
+            <p class="text-xs text-zinc-500 mb-6 uppercase tracking-widest font-semibold">Realtime Master Administration</p>
+
+            <form id="adminLoginForm" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Admin Email</label>
+                    <input type="email" id="adminEmail" required class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:border-red-600 focus:outline-none" placeholder="veloraearning.official@gmail.com">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Master Password</label>
+                    <input type="password" id="adminPassword" required class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:border-red-600 focus:outline-none" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full crimson-grad hover:opacity-90 py-3.5 rounded-xl font-bold text-sm tracking-wider shadow-lg transition">
+                    লগইন করুন
+                </button>
+            </form>
+            <p id="loginError" class="text-red-500 text-xs mt-4 hidden"></p>
+        </div>
+    </div>
+
+    <!-- 2. MAIN DASHBOARD -->
+    <div id="dashboardScreen" class="hidden min-h-screen flex flex-col md:flex-row">
+        <!-- Sidebar -->
+        <aside class="w-full md:w-64 card-bg border-b md:border-b-0 md:border-r border-zinc-800 p-5 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 mb-8">
+                    <img src="https://cdn.imgchest.com/files/443a7e186f12.png" class="w-10">
+                    <div>
+                        <h2 class="text-base font-black">VELORA <span class="text-red-600">CONTROL</span></h2>
+                        <span class="text-[10px] text-green-400 bg-green-950/60 px-2 py-0.5 rounded-full border border-green-800">● Live 24/7</span>
+                    </div>
+                </div>
+
+                <nav class="space-y-2 text-sm">
+                    <button onclick="showTab('verifications')" id="btn-verifications" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl bg-red-600/10 text-red-500 font-semibold border border-red-600/20">
+                        <span class="flex items-center gap-3"><i class="fas fa-money-check-alt"></i> ১০০৳ ভেরিফিকেশন</span>
+                        <span id="pendingBadge" class="hidden bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold animate-pulse">0</span>
+                    </button>
+                    <button onclick="showTab('tasks')" id="btn-tasks" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+                        <i class="fas fa-tasks"></i> টাস্ক কন্ট্রোল
+                    </button>
+                    <button onclick="showTab('withdrawals')" id="btn-withdrawals" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+                        <span class="flex items-center gap-3"><i class="fas fa-hand-holding-usd"></i> উইথড্র রিকোয়েস্ট</span>
+                        <span id="withdrawBadge" class="hidden bg-yellow-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+                    </button>
+                    <button onclick="showTab('users')" id="btn-users" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+                        <i class="fas fa-users-cog"></i> সকল ইউজার
+                    </button>
+                    <button onclick="showTab('settings')" id="btn-settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+                        <i class="fas fa-cog"></i> নম্বর ও সেটিংস
+                    </button>
+                </nav>
+            </div>
+
+            <button onclick="logoutAdmin()" class="mt-6 md:mt-0 flex items-center gap-2 text-zinc-400 hover:text-red-500 text-sm px-4 py-2 border border-zinc-800 rounded-xl transition">
+                <i class="fas fa-sign-out-alt"></i> লগআউট
+            </button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+            <!-- STATS CARDS -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="card-bg border border-zinc-800 p-4 rounded-2xl">
+                    <span class="text-xs text-zinc-400 block mb-1">পেন্ডিং ভেরিফিকেশন</span>
+                    <h3 id="statPending" class="text-2xl font-black text-red-500">0</h3>
+                </div>
+                <div class="card-bg border border-zinc-800 p-4 rounded-2xl">
+                    <span class="text-xs text-zinc-400 block mb-1">মোট ভেরিফাইড ইউজার</span>
+                    <h3 id="statVerified" class="text-2xl font-black text-green-400">0</h3>
+                </div>
+                <div class="card-bg border border-zinc-800 p-4 rounded-2xl">
+                    <span class="text-xs text-zinc-400 block mb-1">অ্যাক্টিভেশন প্রফিট (২৮৳/ইউজার)</span>
+                    <h3 id="statProfit" class="text-2xl font-black text-yellow-400">৳0</h3>
+                </div>
+                <div class="card-bg border border-zinc-800 p-4 rounded-2xl">
+                    <span class="text-xs text-zinc-400 block mb-1">পেন্ডিং উইথড্র</span>
+                    <h3 id="statWithdraws" class="text-2xl font-black text-pink-500">0</h3>
+                </div>
+            </div>
+
+            <!-- TAB 1: 100৳ VERIFICATION REQUESTS -->
+            <section id="tab-verifications" class="tab-content">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold">১০০৳ ভেরিফিকেশন তালিকা (Live)</h2>
+                        <p class="text-xs text-zinc-400">পেমেন্ট রিসিভ মিলিয়ে Approve চাপুন (অটোমেটিক ৭ লেভেলে ৭২৳ বোনাস বিতরণ হবে, আপনার নিশ্চিত প্রফিট ২৮৳)</p>
+                    </div>
+                    <input type="text" id="searchVerif" onkeyup="filterVerifications()" placeholder="🔍 TrxID বা ফোন নম্বর দিয়ে খুঁজুন..." class="card-sub border border-zinc-700 px-4 py-2 rounded-xl text-xs w-full sm:w-64 focus:outline-none focus:border-red-600">
+                </div>
+
+                <div class="card-bg border border-zinc-800 rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs md:text-sm">
+                            <thead class="bg-zinc-900/80 text-zinc-400 border-b border-zinc-800 uppercase tracking-wider text-[11px]">
+                                <tr>
+                                    <th class="p-4">ইউজার</th>
+                                    <th class="p-4">মেথড</th>
+                                    <th class="p-4">যে নম্বর থেকে পাঠিয়েছে</th>
+                                    <th class="p-4">Transaction ID (TrxID)</th>
+                                    <th class="p-4">টাকা</th>
+                                    <th class="p-4 text-center">একশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="verificationsList" class="divide-y divide-zinc-800/60 text-zinc-300">
+                                <tr><td colspan="6" class="p-6 text-center text-zinc-500">কোনো পেন্ডিং রিকোয়েস্ট নেই</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: TASKS -->
+            <section id="tab-tasks" class="tab-content hidden">
+                <div class="mb-6 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold">টাস্ক কন্ট্রোল সেন্টার</h2>
+                        <p class="text-xs text-zinc-400">YouTube, Facebook, TikTok, Telegram বা Ads কাজ দিন</p>
+                    </div>
+                    <button onclick="document.getElementById('taskModal').classList.remove('hidden')" class="crimson-grad px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fas fa-plus"></i> নতুন টাস্ক যোগ করুন
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="tasksList"></div>
+            </section>
+
+            <!-- TAB 3: WITHDRAWALS -->
+            <section id="tab-withdrawals" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold">উইথড্র রিকোয়েস্ট (মিনিমাম ১৫০৳)</h2>
+                    <p class="text-xs text-zinc-400">ম্যানুয়ালি টাকা পাঠিয়ে দিয়ে 'Mark as Paid' চাপুন</p>
+                </div>
+                <div class="card-bg border border-zinc-800 rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs md:text-sm">
+                            <thead class="bg-zinc-900/80 text-zinc-400 border-b border-zinc-800 uppercase tracking-wider text-[11px]">
+                                <tr>
+                                    <th class="p-4">ইউজার</th>
+                                    <th class="p-4">মেথড</th>
+                                    <th class="p-4">রিসিভার নম্বর</th>
+                                    <th class="p-4">পরিমাণ</th>
+                                    <th class="p-4 text-center">একশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="withdrawalsList" class="divide-y divide-zinc-800/60 text-zinc-300">
+                                <tr><td colspan="5" class="p-6 text-center text-zinc-500">কোনো রিকোয়েস্ট নেই</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: USERS -->
+            <section id="tab-users" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold">ইউজার ম্যানেজমেন্ট</h2>
+                    <p class="text-xs text-zinc-400">সকল রেজিস্ট্রার্ড ইউজারের স্ট্যাটাস ও ব্যালেন্স</p>
+                </div>
+                <div class="card-bg border border-zinc-800 rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs md:text-sm">
+                            <thead class="bg-zinc-900/80 text-zinc-400 border-b border-zinc-800 uppercase tracking-wider text-[11px]">
+                                <tr>
+                                    <th class="p-4">ইউজারের নাম</th>
+                                    <th class="p-4">ফোন / জিমেইল</th>
+                                    <th class="p-4">স্ট্যাটাস</th>
+                                    <th class="p-4">ব্যালেন্স</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersList" class="divide-y divide-zinc-800/60 text-zinc-300">
+                                <tr><td colspan="4" class="p-6 text-center text-zinc-500">লোড হচ্ছে...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SETTINGS -->
+            <section id="tab-settings" class="tab-content hidden max-w-xl">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold">সিস্টেম কনফিগারেশন</h2>
+                    <p class="text-xs text-zinc-400">অ্যাপের পেমেন্ট নম্বর ও সাপোর্ট লিংকগুলো আপডেট করুন</p>
+                </div>
+                <form id="settingsForm" class="card-bg border border-zinc-800 p-6 rounded-2xl space-y-4">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">অফিসিয়াল পেমেন্ট নম্বর (বিকাশ/নগদ)</label>
+                        <input type="text" id="settingPaymentNum" value="01768250665" class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">টেলিগ্রাম চ্যানেল লিংক</label>
+                        <input type="text" id="settingTgChannel" value="https://t.me/+qSZCRYjisTY0ZmQ1" class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">সাপোর্ট টেলিগ্রাম আইডি</label>
+                        <input type="text" id="settingTgSupport" value="https://t.me/LiveSupportBD" class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">অফিসিয়াল হোয়াটসঅ্যাপ</label>
+                        <input type="text" id="settingWhatsapp" value="01768250665" class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:border-red-600 focus:outline-none">
+                    </div>
+                    <button type="submit" class="crimson-grad px-6 py-2.5 rounded-xl font-bold text-xs">
+                        সংরক্ষণ করুন (Save Changes)
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: ADD TASK -->
+    <div id="taskModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
+        <div class="card-bg border border-zinc-800 rounded-2xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg">নতুন টাস্ক তৈরি করুন</h3>
+                <button onclick="document.getElementById('taskModal').classList.add('hidden')" class="text-zinc-500 hover:text-white">&times;</button>
+            </div>
+            <form id="createTaskForm" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">ক্যাটাগরি</label>
+                    <select id="taskCategory" class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2 text-sm focus:border-red-600">
+                        <option value="youtube">YouTube (Subscribe/Like)</option>
+                        <option value="facebook">Facebook (Follow/Share)</option>
+                        <option value="tiktok">TikTok (Follow/Like)</option>
+                        <option value="telegram">Telegram (Join Channel)</option>
+                        <option value="ads">Ads Watch (Website Visit)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">টাস্ক টাইটেল</label>
+                    <input type="text" id="taskTitle" required class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2 text-sm" placeholder="যেমন: আমাদের YouTube চ্যানেল সাবস্ক্রাইব করুন">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">টাস্ক লিংক (URL)</label>
+                    <input type="url" id="taskUrl" required class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2 text-sm" placeholder="https://...">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">রিওয়ার্ড (টাকা ৳)</label>
+                    <input type="number" step="0.5" id="taskReward" required class="w-full card-sub border border-zinc-700 rounded-xl px-4 py-2 text-sm" placeholder="যেমন: 5">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="document.getElementById('taskModal').classList.add('hidden')" class="px-4 py-2 rounded-xl text-xs bg-zinc-800 text-zinc-300">বাতিল</button>
+                    <button type="submit" class="crimson-grad px-5 py-2 rounded-xl text-xs font-bold">পাবলিশ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ENGINE -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqJhjIpCIoxf2qTYIo8OVwmy1r7AfrS6k",
+            authDomain: "velora-earning.firebaseapp.com",
+            projectId: "velora-earning",
+            storageBucket: "velora-earning.firebasestorage.app",
+            messagingSenderId: "309987510115",
+            appId: "1:309987510115:web:9e5d8219f69015884fb556"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const MASTER_ADMIN_EMAIL = "veloraearning.official@gmail.com";
+        let previousPendingCount = 0;
+
+        auth.onAuthStateChanged(user => {
+            if (user && user.email === MASTER_ADMIN_EMAIL) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('dashboardScreen').classList.remove('hidden');
+                initRealtimeDashboard();
+            } else {
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('dashboardScreen').classList.add('hidden');
+            }
+        });
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value.trim();
+            const pass = document.getElementById('adminPassword').value;
+            const errEl = document.getElementById('loginError');
+
+            if (email !== MASTER_ADMIN_EMAIL) {
+                errEl.innerText = "❌ আপনার এই প্যানেলে প্রবেশের অনুমতি নেই!";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                await auth.signInWithEmailAndPassword(email, pass);
+                errEl.classList.add('hidden');
+            } catch (err) {
+                errEl.innerText = "❌ পাসওয়ার্ড ভুল হয়েছে: " + err.message;
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        function logoutAdmin() { auth.signOut(); }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/60";
+            });
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabName);
+            if (activeBtn) activeBtn.className = "nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl bg-red-600/10 text-red-500 font-semibold border border-red-600/20";
+        }
+
+        function copyText(txt) {
+            navigator.clipboard.writeText(txt);
+            alert("কপি করা হয়েছে: " + txt);
+        }
+
+        function initRealtimeDashboard() {
+            db.collection('verification_requests').where('status', '==', 'pending')
+                .onSnapshot(snap => {
+                    const count = snap.size;
+                    document.getElementById('statPending').innerText = count;
+                    const badge = document.getElementById('pendingBadge');
+                    
+                    if (count > 0) {
+                        badge.innerText = count;
+                        badge.classList.remove('hidden');
+                        if (count > previousPendingCount) {
+                            const sound = document.getElementById('notifSound');
+                            sound.play().catch(e => console.log('Audio autoplay blocked'));
+                        }
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                    previousPendingCount = count;
+
+                    const tbody = document.getElementById('verificationsList');
+                    if (snap.empty) {
+                        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-zinc-500">কোনো পেন্ডিং রিকোয়েস্ট নেই</td></tr>`;
+                        return;
+                    }
+                    tbody.innerHTML = '';
+                    snap.forEach(doc => {
+                        const d = doc.data();
+                        tbody.innerHTML += `
+                            <tr class="verif-row hover:bg-zinc-900/40">
+                                <td class="p-4 font-semibold">${d.userName || 'N/A'}<br><span class="text-[11px] text-zinc-500">${d.userEmail || ''}</span></td>
+                                <td class="p-4 uppercase font-bold text-red-500">${d.method}</td>
+                                <td class="p-4">
+                                    <button onclick="copyText('${d.senderNumber}')" class="font-mono bg-zinc-800 hover:bg-zinc-700 px-2 py-1 rounded text-xs">
+                                        ${d.senderNumber} <i class="far fa-copy text-zinc-400"></i>
+                                    </button>
+                                </td>
+                                <td class="p-4">
+                                    <button onclick="copyText('${d.trxId}')" class="font-mono font-bold text-yellow-400 bg-zinc-900 px-2.5 py-1 rounded border border-zinc-700 hover:border-yellow-500 text-xs">
+                                        ${d.trxId} <i class="far fa-copy text-zinc-400"></i>
+                                    </button>
+                                </td>
+                                <td class="p-4 font-bold text-white">৳${d.amount}</td>
+                                <td class="p-4 text-center space-x-2">
+                                    <button onclick="approveVerification('${doc.id}', '${d.userId}')" class="bg-green-600 hover:bg-green-500 px-3 py-1.5 rounded-lg text-xs font-bold text-white">Approve</button>
+                                    <button onclick="rejectVerification('${doc.id}')" class="bg-red-900/60 hover:bg-red-800 text-red-300 px-3 py-1.5 rounded-lg text-xs font-bold">Reject</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                });
+
+            db.collection('users').where('isVerified', '==', true).onSnapshot(snap => {
+                const verifiedTotal = snap.size;
+                document.getElementById('statVerified').innerText = verifiedTotal;
+                document.getElementById('statProfit').innerText = '৳' + (verifiedTotal * 28);
+            });
+
+            db.collection('withdrawals').where('status', '==', 'pending').onSnapshot(snap => {
+                document.getElementById('statWithdraws').innerText = snap.size;
+                const badge = document.getElementById('withdrawBadge');
+                if (snap.size > 0) {
+                    badge.innerText = snap.size;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+
+                const tbody = document.getElementById('withdrawalsList');
+                if (snap.empty) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-zinc-500">কোনো উইথড্র রিকোয়েস্ট নেই</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = '';
+                snap.forEach(doc => {
+                    const w = doc.data();
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-zinc-900/40">
+                            <td class="p-4 font-semibold">${w.userName || 'N/A'}</td>
+                            <td class="p-4 uppercase font-bold text-pink-500">${w.method}</td>
+                            <td class="p-4">
+                                <button onclick="copyText('${w.receiverNumber}')" class="font-mono bg-zinc-800 px-2 py-1 rounded text-xs font-bold">
+                                    ${w.receiverNumber} <i class="far fa-copy"></i>
+                                </button>
+                            </td>
+                            <td class="p-4 font-bold text-white">৳${w.amount}</td>
+                            <td class="p-4 text-center">
+                                <button onclick="approveWithdrawal('${doc.id}')" class="bg-green-600 hover:bg-green-500 px-3 py-1.5 rounded-lg text-xs font-bold text-white">Paid</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            });
+
+            db.collection('users').limit(50).onSnapshot(snap => {
+                const tbody = document.getElementById('usersList');
+                tbody.innerHTML = '';
+                snap.forEach(doc => {
+                    const u = doc.data();
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="p-4 font-bold">${u.name || 'User'}</td>
+                            <td class="p-4 text-zinc-400 text-xs">${u.phone || ''}<br>${u.email || ''}</td>
+                            <td class="p-4">
+                                ${u.isVerified ? '<span class="text-xs bg-green-950 text-green-400 border border-green-800 px-2 py-0.5 rounded-full">👑 Verified</span>' : '<span class="text-xs bg-zinc-800 text-zinc-400 px-2 py-0.5 rounded-full">Free</span>'}
+                            </td>
+                            <td class="p-4 font-bold text-white">৳${(u.balance || 0).toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+            });
+
+            loadTasks();
+            loadSettings();
+        }
+
+        async function approveVerification(requestId, userId) {
+            if (!confirm("১০০৳ পেমেন্ট কি সঠিক আছে? অ্যাপ্রুভ করলে ইউজারের আইডি ভেরিফাইড হবে এবং ৭ লেভেলে ৭২৳ রেফার কমিশন বণ্টন হয়ে যাবে।")) return;
+
+            try {
+                await db.collection('users').doc(userId).update({
+                    isVerified: true,
+                    verifiedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                await db.collection('verification_requests').doc(requestId).update({
+                    status: 'approved',
+                    processedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                const bonuses = [30, 15, 10, 7, 5, 3, 2];
+                let currentUserId = userId;
+
+                for (let level = 0; level < bonuses.length; level++) {
+                    const uDoc = await db.collection('users').doc(currentUserId).get();
+                    if (!uDoc.exists) break;
+
+                    const refBy = uDoc.data().referredBy;
+                    if (!refBy) break;
+
+                    let parentSnap = await db.collection('users').doc(refBy).get();
+                    let parentId = refBy;
+
+                    if (!parentSnap.exists) {
+                        const phoneQ = await db.collection('users').where('phone', '==', refBy).limit(1).get();
+                        if (phoneQ.empty) break;
+                        parentSnap = phoneQ.docs[0];
+                        parentId = parentSnap.id;
+                    }
+
+                    const bonus = bonuses[level];
+                    await db.collection('users').doc(parentId).update({
+                        balance: firebase.firestore.FieldValue.increment(bonus),
+                        totalReferralEarned: firebase.firestore.FieldValue.increment(bonus)
+                    });
+
+                    currentUserId = parentId;
+                }
+
+                alert("✅ ভেরিফিকেশন সফল এবং ৭ লেভেল রেফারেল কমিশন সফলভাবে পৌঁছে গেছে!");
+            } catch (err) {
+                alert("সমস্যা: " + err.message);
+            }
+        }
+
+        async function rejectVerification(requestId) {
+            const reason = prompt("বাতিল করার কারণ লিখুন (যেমন: ফেক TrxID):");
+            if (reason === null) return;
+            await db.collection('verification_requests').doc(requestId).update({
+                status: 'rejected',
+                reason: reason,
+                processedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            alert("❌ রিকোয়েস্ট বাতিল করা হয়েছে।");
+        }
+
+        function filterVerifications() {
+            const query = document.getElementById('searchVerif').value.toLowerCase();
+            const rows = document.querySelectorAll('.verif-row');
+            rows.forEach(r => {
+                const text = r.innerText.toLowerCase();
+                r.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        document.getElementById('createTaskForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await db.collection('tasks').add({
+                category: document.getElementById('taskCategory').value,
+                title: document.getElementById('taskTitle').value,
+                url: document.getElementById('taskUrl').value,
+                reward: parseFloat(document.getElementById('taskReward').value),
+                status: 'active',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            document.getElementById('createTaskForm').reset();
+            document.getElementById('taskModal').classList.add('hidden');
+            alert("✅ নতুন টাস্ক যোগ করা হয়েছে!");
+        });
+
+        function loadTasks() {
+            db.collection('tasks').onSnapshot(snap => {
+                const container = document.getElementById('tasksList');
+                if (snap.empty) {
+                    container.innerHTML = `<div class="col-span-full card-bg border border-zinc-800 p-8 rounded-2xl text-center text-zinc-500">কোনো টাস্ক যোগ করা হয়নি</div>`;
+                    return;
+                }
+                container.innerHTML = '';
+                snap.forEach(doc => {
+                    const t = doc.data();
+                    container.innerHTML += `
+                        <div class="card-bg border border-zinc-800 p-5 rounded-2xl relative">
+                            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-500 border border-red-600/30">${t.category}</span>
+                            <h4 class="font-bold text-sm mt-3 mb-1">${t.title}</h4>
+                            <p class="text-xs text-zinc-400 truncate mb-4">${t.url}</p>
+                            <div class="flex justify-between items-center border-t border-zinc-800/80 pt-3">
+                                <span class="font-bold text-red-500 text-sm">৳${t.reward}</span>
+                                <button onclick="deleteTask('${doc.id}')" class="text-xs text-zinc-500 hover:text-red-500"><i class="fas fa-trash"></i> ডিলিট</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        async function deleteTask(id) {
+            if (confirm("এই টাস্কটি মুছে ফেলতে চান?")) await db.collection('tasks').doc(id).delete();
+        }
+
+        async function approveWithdrawal(id) {
+            if (confirm("টাকা কি ইউজারের বিকাশ/নগদে পাঠানো হয়েছে?")) {
+                await db.collection('withdrawals').doc(id).update({
+                    status: 'paid',
+                    paidAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                alert("✅ উইথড্র স্ট্যাটাস 'Paid' করা হয়েছে!");
+            }
+        }
+
+        async function loadSettings() {
+            const doc = await db.collection('settings').doc('general').get();
+            if (doc.exists) {
+                const s = doc.data();
+                if (s.paymentNumber) document.getElementById('settingPaymentNum').value = s.paymentNumber;
+                if (s.tgChannel) document.getElementById('settingTgChannel').value = s.tgChannel;
+                if (s.tgSupport) document.getElementById('settingTgSupport').value = s.tgSupport;
+                if (s.whatsapp) document.getElementById('settingWhatsapp').value = s.whatsapp;
+            }
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await db.collection('settings').doc('general').set({
+                paymentNumber: document.getElementById('settingPaymentNum').value,
+                tgChannel: document.getElementById('settingTgChannel').value,
+                tgSupport: document.getElementById('settingTgSupport').value,
+                whatsapp: document.getElementById('settingWhatsapp').value
+            }, { merge: true });
+            alert("✅ সিস্টেম সেটিংস সফলভাবে আপডেট হয়েছে!");
+        });
+    </script>
+</body>
+</html>
