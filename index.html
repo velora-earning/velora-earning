@@ -38,7 +38,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
 
-    <!-- 1. GUEST AUTH SCREEN (লগইন ও রেজিস্ট্রেশন) -->
+    <!-- 1. GUEST AUTH SCREEN -->
     <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl border border-slate-200">
             <div class="text-center mb-6">
@@ -53,7 +53,7 @@
                 <button onclick="switchAuthTab('register')" id="tabRegBtn" class="w-1/2 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition">রেজিস্ট্রেশন</button>
             </div>
 
-            <!-- LOGIN FORM (Phone Number OR Gmail Support) -->
+            <!-- LOGIN FORM (Phone / Gmail Support) -->
             <form id="loginForm" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">ফোন নম্বর অথবা ইমেইল</label>
@@ -71,7 +71,7 @@
                 </button>
             </form>
 
-            <!-- REGISTER FORM -->
+            <!-- REGISTER FORM (অটো-রেফারেল কোড সাপোর্ট সহ) -->
             <form id="registerForm" class="space-y-3 hidden">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">পূর্ণ নাম</label>
@@ -90,7 +90,7 @@
                     <input type="password" id="regPassword" required minlength="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:border-blue-600 focus:outline-none" placeholder="কমপক্ষে ৫ সংখ্যার পাসওয়ার্ড">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">রেফার কোড <span class="text-slate-400 font-normal">(ঐচ্ছিক / না দিলেও হবে)</span></label>
+                    <label id="referralLabelText" class="block text-xs font-bold text-slate-700 mb-1">৫ সংখ্যার রেফার কোড <span class="text-slate-400 font-normal">(ঐচ্ছিক)</span></label>
                     <input type="text" id="regReferral" maxlength="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-sm font-mono font-bold text-slate-800 focus:border-blue-600 focus:outline-none" placeholder="থাকলে ৫ সংখ্যার কোড দিন">
                 </div>
                 <button type="submit" class="w-full rootva-light-blue text-white py-3 rounded-xl font-bold text-sm shadow-md hover:opacity-95 transition">
@@ -240,14 +240,12 @@
                     <h3 class="font-black text-slate-800 text-base">আপনার ওয়ালেট</h3>
                 </div>
 
-                <!-- Single Real Balance Card -->
                 <div class="blue-gradient-card text-white p-5 rounded-3xl shadow-md cursor-pointer select-none" onclick="toggleBalanceVisibility()">
                     <span class="text-xs text-blue-200 font-bold block uppercase">উত্তোলনযোগ্য ক্যাশ ব্যালেন্স</span>
                     <span id="walletRealBalance" class="text-3xl font-black mt-1 block">৳ ••••••</span>
                     <span class="text-[11px] text-blue-200 mt-1 block"><i class="fas fa-eye text-xs"></i> ব্যালেন্স দেখতে ট্যাপ করুন</span>
                 </div>
 
-                <!-- Real Withdraw Form -->
                 <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm space-y-3">
                     <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider">টাকা উত্তোলন (মিনিমাম ১৫০৳)</h4>
                     <p class="text-[11px] text-slate-500">বিকাশ বা নগদ পার্সোনাল নম্বরে পেমেন্ট রিসিভ করুন।</p>
@@ -274,7 +272,6 @@
                     </form>
                 </div>
 
-                <!-- Withdrawal History List -->
                 <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm">
                     <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider mb-2 flex items-center justify-between">
                         <span>লেনদেনের ইতিহাস (Withdraw History)</span>
@@ -286,7 +283,7 @@
                 </div>
             </section>
 
-            <!-- TAB 3: E-COMMERCE / RESELLING TAB -->
+            <!-- TAB 3: E-COMMERCE TAB -->
             <section id="tab-shop" class="space-y-3 hidden">
                 <div class="bg-gradient-to-r from-amber-400 to-yellow-500 p-4 rounded-2xl text-slate-900 shadow-sm flex justify-between items-center">
                     <div>
@@ -297,7 +294,6 @@
                     <button onclick="openMyOrdersModal()" class="bg-slate-900 text-white text-[10px] font-bold px-3 py-2 rounded-xl shadow">আমার অর্ডার</button>
                 </div>
 
-                <!-- Product Search Input -->
                 <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2">
                     <i class="fas fa-search text-slate-400 text-xs ml-2"></i>
                     <input type="text" id="productSearchInput" onkeyup="filterShopProducts()" placeholder="প্রোডাক্টের নাম দিয়ে খুঁজুন..." class="w-full text-xs font-bold text-slate-800 focus:outline-none">
@@ -326,23 +322,23 @@
                 </div>
             </section>
 
-            <!-- TAB 4: TEAM TAB -->
+            <!-- TAB 4: TEAM TAB (ইউজারনেম/আইডি ও স্মার্ট রেফারেল লিংক) -->
             <section id="tab-team" class="space-y-3 hidden">
                 <div class="bg-white p-4 rounded-3xl border border-slate-200 text-center shadow-sm">
-                    <span class="text-xs text-slate-500 font-bold block mb-1">আপনার ৫ সংখ্যার রেফার কোড (Affiliate ID)</span>
+                    <span class="text-xs text-slate-500 font-bold block mb-1">আপনার ইউজারনেম ও রেফার কোড (Affiliate ID)</span>
                     <div class="flex items-center justify-center gap-2 mb-3">
                         <span id="my5DigitCode" class="text-2xl font-black text-blue-600 font-mono">------</span>
-                        <button onclick="copyMyReferral()" class="text-xs bg-blue-100 text-blue-600 px-3 py-1.5 rounded-xl font-bold">
-                            <i class="far fa-copy"></i> কপি কোড
+                        <button onclick="copyMyReferralLink()" class="text-xs bg-blue-100 text-blue-600 px-3 py-1.5 rounded-xl font-bold">
+                            <i class="fas fa-link"></i> কপি রেফার লিংক
                         </button>
                     </div>
                     
                     <div class="flex gap-2 justify-center pt-2 border-t border-slate-100">
-                        <button onclick="shareInviteWhatsApp()" class="bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow">
-                            <i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে ইনভাইট
+                        <button onclick="shareInviteWhatsApp()" class="bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow">
+                            <i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে লিংক শেয়ার
                         </button>
-                        <button onclick="copyInviteMessage()" class="bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow">
-                            <i class="fas fa-share-alt"></i> ইনভাইট লিংক কপি
+                        <button onclick="copyMyReferralCodeOnly()" class="bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow">
+                            <i class="far fa-copy"></i> শুধু কোড কপি
                         </button>
                     </div>
                 </div>
@@ -388,13 +384,11 @@
                     </div>
                 </div>
 
-                <!-- Team Search by 5-Digit ID -->
                 <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex gap-2">
                     <input type="text" id="searchTeamInput" maxlength="5" placeholder="Affiliate ID দিয়ে মেম্বার খুঁজুন" class="flex-1 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none">
                     <button onclick="searchTeamMemberAction()" class="rootva-light-blue text-white px-4 py-2 rounded-xl text-xs font-black">Search</button>
                 </div>
 
-                <!-- Team Cards List -->
                 <h4 class="text-xs font-black text-slate-800 uppercase px-1">আপনার রেফারে রেজিস্টার্ড মেম্বার</h4>
                 <div id="teamCardsList" class="space-y-2">
                     <div class="bg-white p-4 rounded-2xl text-center text-xs text-slate-400 border">লোড হচ্ছে...</div>
@@ -413,7 +407,7 @@
                     
                     <div class="bg-blue-800/80 rounded-2xl p-2.5 mt-3 flex items-center justify-between">
                         <span id="profileAffiliateBig" class="font-mono font-black text-sm text-yellow-300">ID: -----</span>
-                        <button onclick="copyMyReferral()" class="text-xs bg-yellow-400 text-black px-2.5 py-1 rounded-lg font-bold">কপি</button>
+                        <button onclick="copyMyReferralLink()" class="text-xs bg-yellow-400 text-black px-2.5 py-1 rounded-lg font-bold">কপি লিংক</button>
                     </div>
                 </div>
 
@@ -615,8 +609,24 @@
             } else {
                 document.getElementById('authScreen').classList.remove('hidden');
                 document.getElementById('userPortal').classList.add('hidden');
+                checkUrlForReferralParam();
             }
         });
+
+        // AUTO-FILL REFERRAL CODE FROM LINK (?ref=93302)
+        function checkUrlForReferralParam() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const ref = urlParams.get('ref');
+            if (ref) {
+                switchAuthTab('register');
+                const refBox = document.getElementById('regReferral');
+                if (refBox) {
+                    refBox.value = ref;
+                    refBox.className = "w-full bg-emerald-50 border-2 border-emerald-500 rounded-xl px-4 py-2 text-sm font-mono font-bold text-emerald-800 focus:outline-none";
+                    document.getElementById('referralLabelText').innerHTML = `৫ সংখ্যার রেফার কোড <span class="text-emerald-600 font-bold">(লিংক থেকে অটো বসেছে ✔)</span>`;
+                }
+            }
+        }
 
         function switchAuthTab(type) {
             const loginF = document.getElementById('loginForm');
@@ -649,7 +659,7 @@
             return id;
         }
 
-        // REGISTER (পাসওয়ার্ড কমপক্ষে ৫ সিম্বল)
+        // REGISTER
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('regName').value.trim();
@@ -683,7 +693,6 @@
             }
 
             try {
-                // Ensure 5-char password works seamlessly with Firebase engine
                 const securePass = pass + "_velora";
                 const cred = await auth.createUserWithEmailAndPassword(email, securePass);
                 const uid = cred.user.uid;
@@ -707,7 +716,7 @@
             }
         });
 
-        // LOGIN (ফোন নম্বর অথবা ইমেইল + কমপক্ষে ৫ পাসওয়ার্ড)
+        // LOGIN
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const identifier = document.getElementById('loginIdentifier').value.trim();
@@ -723,7 +732,6 @@
             try {
                 let targetEmail = identifier;
 
-                // যদি ইউজার ফোন নম্বর দেয় (ইমেইলের @ না থাকে)
                 if (!identifier.includes('@')) {
                     const phoneQuery = await db.collection('users').where('phone', '==', identifier).limit(1).get();
                     if (phoneQuery.empty) {
@@ -734,7 +742,6 @@
                     targetEmail = phoneQuery.docs[0].data().email;
                 }
 
-                // Try with encrypted salt first, then plain fallback
                 try {
                     await auth.signInWithEmailAndPassword(targetEmail, pass + "_velora");
                 } catch (pErr) {
@@ -801,7 +808,7 @@
             loadWithdrawHistory(uid);
         }
 
-        // DAILY CHECK-IN BONUS
+        // DAILY CHECK-IN
         async function claimDailyBonus() {
             if (!currentUserDoc || !currentUserDoc.isVerified) {
                 openVerificationModal();
@@ -857,7 +864,6 @@
             }
         });
 
-        // NOTIFICATIONS
         function openNotificationModal() { document.getElementById('notificationModal').classList.remove('hidden'); }
         function closeNotificationModal() { document.getElementById('notificationModal').classList.add('hidden'); }
 
@@ -878,7 +884,6 @@
         function openVerificationModal() { document.getElementById('verificationModal').classList.remove('hidden'); }
         function closeVerificationModal() { document.getElementById('verificationModal').classList.add('hidden'); }
 
-        // PRODUCT SEARCH
         function filterShopProducts() {
             const query = document.getElementById('productSearchInput').value.toLowerCase();
             const items = document.querySelectorAll('.product-item');
@@ -888,7 +893,6 @@
             });
         }
 
-        // RESELLING ORDER
         function openResellOrderForm(title, wp) {
             if (!currentUserDoc || !currentUserDoc.isVerified) {
                 openVerificationModal();
@@ -911,7 +915,7 @@
             const sPrice = parseFloat(document.getElementById('custSellingPrice').value);
 
             if (sPrice <= currentResellItem.wholesalePrice) {
-                alert("❌ আপনার বিক্রয়মূল্য পাইকারি মূল্যের (৳" + currentResellItem.wholesalePrice + ") চেয়ে বেশি হতে হবে!");
+                alert("❌ আপনার বিক্রয়মূল্য পাইকারি মূল্যের চেয়ে বেশি হতে হবে!");
                 return;
             }
 
@@ -935,13 +939,12 @@
 
                 closeResellOrderModal();
                 document.getElementById('resellOrderForm').reset();
-                alert(`🎉 অর্ডার সফলভাবে প্লেস হয়েছে!\nডেলিভারি সম্পন্ন হলে আপনার ওয়ালেটে ৳${profit} লাভ যুক্ত হবে।`);
+                alert(`🎉 অর্ডার সফলভাবে প্লেস হয়েছে! ডেলিভারিতে আপনার ওয়ালেটে ৳${profit} লাভ যুক্ত হবে।`);
             } catch (err) {
                 alert("ত্রুটি: " + err.message);
             }
         });
 
-        // WORKING TASK & TIMER
         function openWorkingTaskModal(type) {
             if (!currentUserDoc || !currentUserDoc.isVerified) {
                 openVerificationModal();
@@ -990,7 +993,6 @@
             }
         }
 
-        // VERIFICATION REQUEST SUBMISSION
         document.getElementById('verifySubmitForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const method = document.getElementById('payMethod').value;
@@ -1021,7 +1023,6 @@
             }
         });
 
-        // WITHDRAWAL
         document.getElementById('withdrawForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!currentUserDoc || !currentUserDoc.isVerified) {
@@ -1084,7 +1085,6 @@
             });
         }
 
-        // LOAD TEAM MEMBERS & SEARCH
         function loadTeamMembers() {
             if (!currentUserDoc || !currentUserDoc.affiliateId) return;
 
@@ -1129,21 +1129,28 @@
             renderTeamCards(snap.docs.map(d => d.data()));
         }
 
-        // SOCIAL INVITE
+        // SMART REFERRAL LINK ENGINE
+        function copyMyReferralLink() {
+            const code = currentUserDoc ? currentUserDoc.affiliateId : document.getElementById('my5DigitCode').innerText;
+            const fullLink = window.location.origin + window.location.pathname + "?ref=" + code;
+            navigator.clipboard.writeText(fullLink);
+            alert("🎉 আপনার স্মার্ট রেফারেল লিংক কপি হয়েছে:\n\n" + fullLink + "\n\nএই লিংকে ক্লিক করে কেউ ঢুকলেই আপনার কোড স্বয়ংক্রিয়ভাবে বসে যাবে!");
+        }
+
+        function copyMyReferralCodeOnly() {
+            const code = currentUserDoc ? currentUserDoc.affiliateId : document.getElementById('my5DigitCode').innerText;
+            navigator.clipboard.writeText(code);
+            alert("আপনার ৫ সংখ্যার রেফার কোড কপি হয়েছে: " + code);
+        }
+
         function shareInviteWhatsApp() {
-            const code = document.getElementById('my5DigitCode').innerText;
-            const text = `🔥 Velora Earning প্ল্যাটফর্মে এখনই জয়েন করে প্রতিদিন টাস্ক ও রিসেলিং করে আয় করুন!\nরেজিস্ট্রেশন করতে আমার রেফার কোড ব্যবহার করুন: ${code}\nলিংক: ${window.location.href}`;
+            const code = currentUserDoc ? currentUserDoc.affiliateId : document.getElementById('my5DigitCode').innerText;
+            const fullLink = window.location.origin + window.location.pathname + "?ref=" + code;
+            const text = `🔥 Velora Earning প্ল্যাটফর্মে এখনই একাউন্ট খুলে টাস্ক ও রিসেলিং করে ঘরে বসেই নিশ্চিত ইনকাম শুরু করুন!\n\n👉 সরাসরি রেজিস্ট্রেশন লিংক:\n${fullLink}\n\n(রেফার কোড: ${code})`;
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        function copyInviteMessage() {
-            const code = document.getElementById('my5DigitCode').innerText;
-            const text = `🔥 Velora Earning প্ল্যাটফর্মে এখনই জয়েন করে ঘরে বসেই আয় শুরু করুন!\nরেজিস্ট্রেশন লিংক: ${window.location.href}\nরেফার কোড: ${code}`;
-            navigator.clipboard.writeText(text);
-            alert("ইনভাইট মেসেজ কপি করা হয়েছে:\n\n" + text);
-        }
-
-        // TAB SWITCHER
+        // 5 TABS SWITCHER
         function switchAppTab(tab) {
             document.getElementById('tab-home').classList.add('hidden');
             document.getElementById('tab-wallet').classList.add('hidden');
@@ -1156,12 +1163,6 @@
             document.getElementById('tab-' + tab).classList.remove('hidden');
             const activeBtn = document.getElementById('nav' + tab.charAt(0).toUpperCase() + tab.slice(1));
             if (activeBtn) activeBtn.className = "flex flex-col items-center gap-1 text-blue-600 font-bold";
-        }
-
-        function copyMyReferral() {
-            const code = document.getElementById('my5DigitCode').innerText;
-            navigator.clipboard.writeText(code);
-            alert("আপনার ৫ সংখ্যার রেফার কোড কপি হয়েছে: " + code);
         }
     </script>
 </body>
